@@ -124,9 +124,10 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 .om-roman{font-family:"Josefin Sans",sans-serif;font-size:12px;font-weight:500;color:var(--ink-faint);letter-spacing:.08em}
 .om-catch{margin-top:10px;font-size:13.5px;line-height:1.8}
 .om-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.om-chip{display:inline-flex;align-items:baseline;gap:5px;padding:6px 11px 5px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:11px;color:var(--ink-sub);line-height:1.3}
+.om-chip{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 5px;padding:6px 11px 5px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:11px;color:var(--ink-sub);line-height:1.3}
 .om-chip b{font-family:"Josefin Sans",sans-serif;font-size:18px;font-weight:700;color:var(--blue);line-height:1}
 .om-chip i{font-style:normal;font-weight:700;color:var(--navy)}
+.om-chip__num{display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap}
 .om-tags{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:12px;font-size:12px;font-weight:700;color:var(--blue)}
 .om-more{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:auto;padding-top:18px;font-size:12.5px;font-weight:700;color:var(--navy)}
 .om-more::after{content:"";width:22px;height:22px;border-radius:50%;background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M9 7l4 4-4 4' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E") center/22px no-repeat;transition:transform .2s ease}
@@ -685,13 +686,13 @@ html.om-open{overflow:hidden}
     <ul class="om-grid">
 <li class="om-card">
   <button type="button" class="om-card__btn" data-om-open="om-m1" aria-haspopup="dialog">
-    <span class="om-snap"><span class="om-photo"><img src="member-img/m1.jpg" alt="Ｔ.Ｙ" loading="lazy"></span><span class="om-snap__cap">週末は大阪の喫茶店めぐり</span></span>
-    <span class="om-role">代表取締役／Webコンサルタント</span>
-    <span class="om-name">Ｔ.Ｙ</span>
+    <span class="om-snap"><span class="om-photo"><img src="member-img/m1.jpg" alt="Ａ.Ｗ" loading="lazy"></span><span class="om-snap__cap">ジン・ワイン・植物のある暮らし</span></span>
+    <span class="om-role">マーケティングストラテジスト・PM・ディレクター</span>
+    <span class="om-name">Ａ.Ｗ</span>
     
-    <span class="om-catch">「何から手をつけるか」を一緒に決めるところから伴走します</span>
-    <span class="om-chips"><span class="om-chip">Web集客の経験 <b>15</b><i>年</i></span><span class="om-chip">支援してきた企業 <b>200</b><i>社以上</i></span></span>
-    <span class="om-tags"><span>#戦略設計</span><span>#SEO対策</span><span>#風評被害対策</span></span>
+    <span class="om-catch">事業課題から逆算し、成果につながるマーケティングを設計します。</span>
+    <span class="om-chips"><span class="om-chip">デジタルマーケティング支援歴 <span class="om-chip__num"><b>10</b><i>年</i></span></span><span class="om-chip">マーケティング支援実績 <span class="om-chip__num"><b>100</b><i>社以上</i></span></span></span>
+    <span class="om-tags"><span>#マーケティング戦略</span><span>#SEO・AIO対策</span><span>#デジタル広告</span></span>
     <span class="om-more">プロフィールを見る</span>
   </button>
 </li>
@@ -702,55 +703,55 @@ html.om-open{overflow:hidden}
     <span class="om-name">Ｙ.Ｔ</span>
     
     <span class="om-catch">アクセス解析から「次にやること」を整理してお渡しします！</span>
-    <span class="om-chips"><span class="om-chip">ご相談件数 <b>100</b><i>件以上</i></span><span class="om-chip">過去3年のご依頼リピート率 <b>100</b><i>%</i></span></span>
+    <span class="om-chips"><span class="om-chip">ご相談件数 <span class="om-chip__num"><b>100</b><i>件以上</i></span></span><span class="om-chip">過去3年のご依頼リピート率 <span class="om-chip__num"><b>100</b><i>%</i></span></span></span>
     <span class="om-tags"><span>#UI/UX改善</span><span>#コンテンツマーケティング</span><span>#アクセス解析</span></span>
     <span class="om-more">プロフィールを見る</span>
   </button>
 </li>
 <li class="om-card">
   <button type="button" class="om-card__btn" data-om-open="om-m3" aria-haspopup="dialog">
-    <span class="om-snap"><span class="om-photo"><img src="member-img/m3.jpg" alt="Ｉ.Ｓ" loading="lazy"></span><span class="om-snap__cap">キャンプと古いカメラいじり</span></span>
-    <span class="om-role">Webエンジニア</span>
-    <span class="om-name">Ｉ.Ｓ</span>
+    <span class="om-snap"><span class="om-photo"><img src="member-img/m3.jpg" alt="Ｈ.Ｉ" loading="lazy"></span><span class="om-snap__cap">コーヒーとガジェット集め</span></span>
+    <span class="om-role">コーダー</span>
+    <span class="om-name">Ｈ.Ｉ</span>
     
-    <span class="om-catch">施策をサイトに反映するところまで、社内で完結させます</span>
-    <span class="om-chips"><span class="om-chip">Web制作の経験 <b>10</b><i>年</i></span><span class="om-chip">制作・改修したサイト <b>150</b><i>件以上</i></span></span>
-    <span class="om-tags"><span>#サイト制作</span><span>#WordPress</span><span>#表示速度の改善</span></span>
+    <span class="om-catch">デザインの意図を汲み取り、使いやすく美しいWebサイトを実装します。</span>
+    <span class="om-chips"><span class="om-chip">Web制作・コーディング歴 <span class="om-chip__num"><b>8</b><i>年</i></span></span><span class="om-chip">構築・改修サイト数 <span class="om-chip__num"><b>80</b><i>サイト以上</i></span></span></span>
+    <span class="om-tags"><span>#コーディング</span><span>#WordPress構築</span><span>#表示速度改善</span></span>
     <span class="om-more">プロフィールを見る</span>
   </button>
 </li>
 <li class="om-card">
   <button type="button" class="om-card__btn" data-om-open="om-m4" aria-haspopup="dialog">
-    <span class="om-snap"><span class="om-photo"><img src="member-img/m4.jpg" alt="Ｍ.Ｔ" loading="lazy"></span><span class="om-snap__cap">月に一度の宝塚観劇が楽しみ</span></span>
-    <span class="om-role">営業・カスタマーサクセス</span>
-    <span class="om-name">Ｍ.Ｔ</span>
+    <span class="om-snap"><span class="om-photo"><img src="member-img/m4.jpg" alt="Ｙ.Ｋ" loading="lazy"></span><span class="om-snap__cap">休日の街歩きとグルメ探し</span></span>
+    <span class="om-role">営業</span>
+    <span class="om-name">Ｙ.Ｋ</span>
     
-    <span class="om-catch">最初のお問い合わせから、毎月の定例まで窓口を担当します</span>
-    <span class="om-chips"><span class="om-chip">Web業界の経験 <b>6</b><i>年</i></span><span class="om-chip">受けてきたご相談 <b>300</b><i>件以上</i></span></span>
-    <span class="om-tags"><span>#初回のご相談</span><span>#お見積り</span><span>#定例の進行</span></span>
+    <span class="om-catch">お客様の課題に寄り添い、最適なWeb活用プランをご提案します！</span>
+    <span class="om-chips"><span class="om-chip">法人営業・企画提案歴 <span class="om-chip__num"><b>12</b><i>年</i></span></span><span class="om-chip">ご相談・ご提案件数 <span class="om-chip__num"><b>150</b><i>社以上</i></span></span></span>
+    <span class="om-tags"><span>#課題ヒアリング</span><span>#企画提案</span><span>#導入サポート</span></span>
     <span class="om-more">プロフィールを見る</span>
   </button>
 </li>
     </ul>
   </div>
-<dialog class="om-modal" id="om-m1" aria-label="Ｔ.Ｙのプロフィール" autofocus>
+<dialog class="om-modal" id="om-m1" aria-label="Ａ.Ｗのプロフィール" autofocus>
   <button type="button" class="om-modal__close">閉じる</button>
   <div class="om-modal__head">
-    <span class="om-snap"><span class="om-photo"><img src="member-img/m1.jpg" alt="Ｔ.Ｙ" loading="lazy"></span><span class="om-snap__cap">週末は大阪の喫茶店めぐり</span></span>
+    <span class="om-snap"><span class="om-photo"><img src="member-img/m1.jpg" alt="Ａ.Ｗ" loading="lazy"></span><span class="om-snap__cap">ジン・ワイン・植物のある暮らし</span></span>
     <div>
-      <p class="om-role">代表取締役／Webコンサルタント</p>
-      <p class="om-name">Ｔ.Ｙ</p>
+      <p class="om-role">マーケティングストラテジスト・PM・ディレクター</p>
+      <p class="om-name">Ａ.Ｗ</p>
       
-      <p class="om-modal__catch">「何から手をつけるか」を一緒に決めるところから伴走します</p>
-      <span class="om-chips"><span class="om-chip">Web集客の経験 <b>15</b><i>年</i></span><span class="om-chip">支援してきた企業 <b>200</b><i>社以上</i></span></span>
-      <span class="om-tags"><span>#戦略設計</span><span>#SEO対策</span><span>#風評被害対策</span></span>
+      <p class="om-modal__catch">事業課題から逆算し、成果につながるマーケティングを設計します。</p>
+      <span class="om-chips"><span class="om-chip">デジタルマーケティング支援歴 <span class="om-chip__num"><b>10</b><i>年</i></span></span><span class="om-chip">マーケティング支援実績 <span class="om-chip__num"><b>100</b><i>社以上</i></span></span></span>
+      <span class="om-tags"><span>#マーケティング戦略</span><span>#SEO・AIO対策</span><span>#デジタル広告</span></span>
     </div>
   </div>
   <div class="om-modal__body">
-    <p class="om-h">これまでの経歴</p><ul class="om-tl"><li>2010年 Web制作会社に入社。ディレクターとして中小企業のサイト制作を担当</li><li>2015年 オーパスプラン有限会社を設立</li><li>現在 SEO・広告・風評被害対策の戦略設計と、定例での優先順位づけを担当</li></ul>
-    <dl class="om-qa"><div class="om-qa__item"><dt>得意なことは？</dt><dd>地域名での上位表示、問い合わせまでの導線設計<span class="om-qa__sub">よく担当する業種：士業／医療・クリニック／葬儀／建設・リフォーム</span><span class="om-qa__sub">資格：ウェブ解析士</span></dd></div><div class="om-qa__item"><dt>よく受けるご相談は？</dt><dd><ul><li>ホームページはあるのに問い合わせが来ない</li><li>広告とSEO、どちらに予算をかけるべきか</li><li>ネット上の悪い口コミへの対応</li></ul></dd></div><div class="om-qa__item om-qa__item--wide"><dt>仕事で大事にしていることは？</dt><dd>数字で説明できない提案はしないこと。やらない方がいい施策も正直にお伝えします。</dd></div></dl>
-    <div class="om-say"><span class="om-say__face"><img src="member-img/m1.jpg" alt="Ｔ.Ｙ" loading="lazy"></span><p class="om-say__txt">社内にWebの担当者がいなくても大丈夫です。まずは今の状況をそのまま聞かせてください。</p></div>
-    <div class="om-rel"><div class="om-rel__tabs" role="tablist"><button type="button" class="om-rel__tab" role="tab" aria-controls="om-m1-works" aria-selected="true">担当した実績<b>12</b></button><button type="button" class="om-rel__tab" role="tab" aria-controls="om-m1-columns" aria-selected="false">書いたコラム<b>5</b></button></div><div class="om-rel__panel is-on" id="om-m1-works" role="tabpanel"><ul class="om-mini"><li><a href="https://opus-plan.net/works/"><span class="om-mini__thumb"><img src="https://opus-plan.net/wp-content/uploads/2026/10/%E5%8F%A4%E7%BE%8E%E8%A1%93-%E5%AF%BF%E6%B0%B8%E5%A0%82%E3%81%AE%E5%85%AC%E5%BC%8F%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8-2-1024x576.png" alt="" loading="lazy"></span><span class="om-mini__title">大阪府堺市 葬儀社｜地域SEO対策で問い合わせ8倍</span></a></li><li><a href="https://opus-plan.net/works/"><span class="om-mini__thumb"><img src="https://opus-plan.net/wp-content/uploads/2022/12/www.konohanahome.com_-2-1024x575.jpg" alt="" loading="lazy"></span><span class="om-mini__title">大阪市 リフォーム会社｜広告の無駄打ちを削って受注単価を改善</span></a></li><li><a href="https://opus-plan.net/works/"><span class="om-mini__thumb"><img src="https://opus-plan.net/wp-content/uploads/2022/11/%E5%AE%9F%E7%B8%BE%E4%B8%80%E8%A6%A7%EF%BC%BFsym.jpg" alt="" loading="lazy"></span><span class="om-mini__title">兵庫県芦屋市 不動産｜物件ページの作り替えで反響を倍に</span></a></li></ul><p class="om-rel__all"><a href="https://opus-plan.net/works/">実績をすべて見る（12件）</a></p></div><div class="om-rel__panel" id="om-m1-columns" role="tabpanel"><ul class="om-mini"><li><a href="https://opus-plan.net/blog/web-marketing/inquiry-not-coming/"><span class="om-mini__thumb"><img src="https://opus-plan.net/blog/web-marketing/inquiry-not-coming/images/col01-eyecatch.jpg" alt="" loading="lazy"></span><span class="om-mini__title">ホームページにお問い合わせが来ない原因とは？確認すべきポイントと改善方法</span></a></li><li><a href="https://opus-plan.net/blog/web-marketing/website-pages/"><span class="om-mini__thumb"><img src="https://opus-plan.net/blog/web-marketing/website-pages/images/col08-eyecatch.jpg" alt="" loading="lazy"></span><span class="om-mini__title">ホームページに必要なページとは？お客さまの4つの段階から考える構成の決め方</span></a></li><li><a href="https://opus-plan.net/blog/seo/keyword-research/"><span class="om-mini__thumb"><img src="https://opus-plan.net/blog/seo/keyword-research/images/col07-eyecatch.jpg" alt="" loading="lazy"></span><span class="om-mini__title">検索ワードの調べ方｜無料でできる範囲と、有料ツールが必要になる場面</span></a></li></ul><p class="om-rel__all"><a href="https://opus-plan.net/blog/">コラムをすべて見る（5件）</a></p></div></div>
+    <p class="om-h">これまでの経歴</p><ul class="om-tl"><li>上場企業にて法人向けデジタルマーケティングコンサルティングに従事。中小企業から大手企業まで幅広い支援実績を持つ。</li><li>現在は、マーケティング戦略の策定からSEO・AIO対策、Web広告、データ分析まで、戦略と実行の両面から企業の事業成長を支援する。</li></ul>
+    <dl class="om-qa"><div class="om-qa__item"><dt>得意なことは？</dt><dd>マーケティング戦略設計／SEO・AIO対策／Web広告／LINE公式アカウント／市場・競合分析／データ分析・KPI設計／集客・CV改善<span class="om-qa__sub">よく担当する業種：BtoB・法人向けサービス／建設・不動産／ホテル・観光／小売・買取</span></dd></div><div class="om-qa__item"><dt>よく受けるご相談は？</dt><dd><ul><li>何からWeb集客に取り組めばよいかわからない</li><li>SEO・広告の成果が出ない</li><li>マーケティング予算の最適な配分がわからない</li></ul></dd></div><div class="om-qa__item om-qa__item--wide"><dt>仕事で大事にしていることは？</dt><dd>施策ありきではなく、事業課題から考えること。データと根拠に基づき、本当に必要な施策を見極め、お客様の事業成長につながる提案をすることを大切にしています。</dd></div></dl>
+    <div class="om-say"><span class="om-say__face"><img src="member-img/m1.jpg" alt="Ａ.Ｗ" loading="lazy"></span><p class="om-say__txt">まずはお客様の事業を深く理解することから始めます。事業の成長をともに考えるマーケティングパートナーとして、戦略立案から実行まで伴走します。</p></div>
+    
     <div class="om-cta"><p class="om-cta__note">ご相談はチームでお受けしています。<br class="om-sp-br">内容に合わせて、合うメンバーが対応します。</p><a href="https://opus-plan.net/contact">まずは気軽に相談する</a></div>
   </div>
 </dialog>
@@ -763,56 +764,56 @@ html.om-open{overflow:hidden}
       <p class="om-name">Ｙ.Ｔ</p>
       
       <p class="om-modal__catch">アクセス解析から「次にやること」を整理してお渡しします！</p>
-      <span class="om-chips"><span class="om-chip">ご相談件数 <b>100</b><i>件以上</i></span><span class="om-chip">過去3年のご依頼リピート率 <b>100</b><i>%</i></span></span>
+      <span class="om-chips"><span class="om-chip">ご相談件数 <span class="om-chip__num"><b>100</b><i>件以上</i></span></span><span class="om-chip">過去3年のご依頼リピート率 <span class="om-chip__num"><b>100</b><i>%</i></span></span></span>
       <span class="om-tags"><span>#UI/UX改善</span><span>#コンテンツマーケティング</span><span>#アクセス解析</span></span>
     </div>
   </div>
   <div class="om-modal__body">
     <p class="om-h">これまでの経歴</p><ul class="om-tl"><li>2023年 会社員からコーダーへ</li><li>2024年 Webディレクターに転身</li><li>現在 クライアントの想いとお客様の悩みをつなげる設計を重視したPMを担当</li></ul>
-    <dl class="om-qa"><div class="om-qa__item"><dt>得意なことは？</dt><dd>お問い合わせまでの導線設計／アクセス解析・競合調査による情報設計<span class="om-qa__sub">よく担当する業種：士業／スクール／toC</span><span class="om-qa__sub">資格：毒物劇物取扱責任者</span></dd></div><div class="om-qa__item"><dt>よく受けるご相談は？</dt><dd><ul><li>流入はあるのにお問い合わせが少ない</li><li>今のサービスをサイトでどう伝えて良いかわからない</li></ul></dd></div><div class="om-qa__item om-qa__item--wide"><dt>仕事で大事にしていることは？</dt><dd>どこに不安がありそうか？見えていない課題はないか？同じ目線で向き合い、本当に欲しい提案をすることを大切にしています。</dd></div></dl>
+    <dl class="om-qa"><div class="om-qa__item"><dt>得意なことは？</dt><dd>お問い合わせまでの導線設計／アクセス解析・競合調査による情報設計<span class="om-qa__sub">よく担当する業種：士業／スクール／toC</span></dd></div><div class="om-qa__item"><dt>よく受けるご相談は？</dt><dd><ul><li>流入はあるのにお問い合わせが少ない</li><li>今のサービスをサイトでどう伝えて良いかわからない</li></ul></dd></div><div class="om-qa__item om-qa__item--wide"><dt>仕事で大事にしていることは？</dt><dd>どこに不安がありそうか？見えていない課題はないか？同じ目線で向き合い、本当に欲しい提案をすることを大切にしています。</dd></div></dl>
     <div class="om-say"><span class="om-say__face"><img src="member-img/m2.jpg" alt="Ｙ.Ｔ" loading="lazy"></span><p class="om-say__txt">あれやりたい、こうなりたい、を遠慮なくぶつけてください！『社内のWeb担当』と思ってもらえるくらい誠実に向き合い、成果が出るまで伴走します。</p></div>
-    <div class="om-rel"><div class="om-rel__tabs" role="tablist"><button type="button" class="om-rel__tab" role="tab" aria-controls="om-m2-columns" aria-selected="true">書いたコラム<b>5</b></button></div><div class="om-rel__panel is-on" id="om-m2-columns" role="tabpanel"><ul class="om-mini"><li><a href="https://opus-plan.net/blog/web-marketing/website-pages/"><span class="om-mini__thumb"><img src="https://opus-plan.net/blog/web-marketing/website-pages/images/col08-eyecatch.jpg" alt="" loading="lazy"></span><span class="om-mini__title">ホームページに必要なページとは？お客さまの4つの段階から考える構成の決め方</span></a></li><li><a href="https://opus-plan.net/blog/seo/keyword-research/"><span class="om-mini__thumb"><img src="https://opus-plan.net/blog/seo/keyword-research/images/col07-eyecatch.jpg" alt="" loading="lazy"></span><span class="om-mini__title">検索ワードの調べ方｜無料でできる範囲と、有料ツールが必要になる場面</span></a></li><li><a href="https://opus-plan.net/blog/analytics/ga4-basics/"><span class="om-mini__thumb"><img src="https://opus-plan.net/blog/analytics/ga4-basics/images/col06-eyecatch.jpg" alt="" loading="lazy"></span><span class="om-mini__title">GA4の使い方｜最初に見る3つのレポートと、お問い合わせを数える設定</span></a></li></ul><p class="om-rel__all"><a href="https://opus-plan.net/blog/">コラムをすべて見る（5件）</a></p></div></div>
+    <div class="om-rel"><div class="om-rel__tabs" role="tablist"><button type="button" class="om-rel__tab" role="tab" aria-controls="om-m2-columns" aria-selected="true">書いたコラム<b>5</b></button></div><div class="om-rel__panel is-on" id="om-m2-columns" role="tabpanel"><ul class="om-mini"><li><a href="https://opus-plan.net/blog/web-marketing/website-pages/"><span class="om-mini__thumb"><img src="https://opus-plan.net/wp-content/uploads/2026/11/col08-eyecatch.jpg" alt="" loading="lazy"></span><span class="om-mini__title">ホームページに必要なページとは？お客さまの4つの段階から考える構成の決め方</span></a></li><li><a href="https://opus-plan.net/blog/seo/keyword-research/"><span class="om-mini__thumb"><img src="https://opus-plan.net/wp-content/uploads/2026/11/col07-eyecatch.jpg" alt="" loading="lazy"></span><span class="om-mini__title">検索ワードの調べ方｜無料でできる範囲と、有料ツールが必要になる場面</span></a></li><li><a href="https://opus-plan.net/blog/analytics/ga4-basics/"><span class="om-mini__thumb"><img src="https://opus-plan.net/wp-content/uploads/2026/11/col06-eyecatch.jpg" alt="" loading="lazy"></span><span class="om-mini__title">GA4の使い方｜最初に見る3つのレポートと、お問い合わせを数える設定</span></a></li></ul><p class="om-rel__all"><a href="https://opus-plan.net/blog/">コラムをすべて見る（5件）</a></p></div></div>
     <div class="om-cta"><p class="om-cta__note">ご相談はチームでお受けしています。<br class="om-sp-br">内容に合わせて、合うメンバーが対応します。</p><a href="https://opus-plan.net/contact">まずは気軽に相談する</a></div>
   </div>
 </dialog>
-<dialog class="om-modal" id="om-m3" aria-label="Ｉ.Ｓのプロフィール" autofocus>
+<dialog class="om-modal" id="om-m3" aria-label="Ｈ.Ｉのプロフィール" autofocus>
   <button type="button" class="om-modal__close">閉じる</button>
   <div class="om-modal__head">
-    <span class="om-snap"><span class="om-photo"><img src="member-img/m3.jpg" alt="Ｉ.Ｓ" loading="lazy"></span><span class="om-snap__cap">キャンプと古いカメラいじり</span></span>
+    <span class="om-snap"><span class="om-photo"><img src="member-img/m3.jpg" alt="Ｈ.Ｉ" loading="lazy"></span><span class="om-snap__cap">コーヒーとガジェット集め</span></span>
     <div>
-      <p class="om-role">Webエンジニア</p>
-      <p class="om-name">Ｉ.Ｓ</p>
+      <p class="om-role">コーダー</p>
+      <p class="om-name">Ｈ.Ｉ</p>
       
-      <p class="om-modal__catch">施策をサイトに反映するところまで、社内で完結させます</p>
-      <span class="om-chips"><span class="om-chip">Web制作の経験 <b>10</b><i>年</i></span><span class="om-chip">制作・改修したサイト <b>150</b><i>件以上</i></span></span>
-      <span class="om-tags"><span>#サイト制作</span><span>#WordPress</span><span>#表示速度の改善</span></span>
+      <p class="om-modal__catch">デザインの意図を汲み取り、使いやすく美しいWebサイトを実装します。</p>
+      <span class="om-chips"><span class="om-chip">Web制作・コーディング歴 <span class="om-chip__num"><b>8</b><i>年</i></span></span><span class="om-chip">構築・改修サイト数 <span class="om-chip__num"><b>80</b><i>サイト以上</i></span></span></span>
+      <span class="om-tags"><span>#コーディング</span><span>#WordPress構築</span><span>#表示速度改善</span></span>
     </div>
   </div>
   <div class="om-modal__body">
-    <p class="om-h">これまでの経歴</p><ul class="om-tl"><li>制作会社でコーダー・エンジニアとして企業サイトや採用サイトを担当</li><li>現在 オーパスプランでWordPressの構築・改修と、表示速度の改善を担当</li></ul>
-    <dl class="om-qa"><div class="om-qa__item"><dt>得意なことは？</dt><dd>WordPressのテーマ制作、フォーム改善、表示速度の改善<span class="om-qa__sub">よく担当する業種：コーポレートサイト／採用サイト／LP</span></dd></div><div class="om-qa__item"><dt>よく受けるご相談は？</dt><dd><ul><li>WordPressの更新が自社でできない</li><li>スマホで見ると表示が崩れる</li><li>ページの表示が遅い</li></ul></dd></div><div class="om-qa__item om-qa__item--wide"><dt>仕事で大事にしていることは？</dt><dd>直したあとに、お客様の社内で更新できる状態でお渡しすること。</dd></div></dl>
-    <div class="om-say"><span class="om-say__face"><img src="member-img/m3.jpg" alt="Ｉ.Ｓ" loading="lazy"></span><p class="om-say__txt">分析で見つかった改善点を、外注を挟まずにすぐ形にできるのが私たちの強みです。</p></div>
-    <div class="om-rel"><div class="om-rel__tabs" role="tablist"><button type="button" class="om-rel__tab" role="tab" aria-controls="om-m3-works" aria-selected="true">担当した実績<b>8</b></button></div><div class="om-rel__panel is-on" id="om-m3-works" role="tabpanel"><ul class="om-mini"><li><a href="https://opus-plan.net/works/"><span class="om-mini__thumb"><img src="https://opus-plan.net/wp-content/uploads/2022/11/%E5%AE%9F%E7%B8%BE%E4%B8%80%E8%A6%A7%EF%BC%BFasonova.webp" alt="" loading="lazy"></span><span class="om-mini__title">全国 建材メーカー｜指名検索以外からの流入をつくる</span></a></li><li><a href="https://opus-plan.net/works/"><span class="om-mini__thumb"><img src="https://opus-plan.net/wp-content/uploads/2022/12/shashohands-1024x576.jpg" alt="" loading="lazy"></span><span class="om-mini__title">大阪市 社会保険労務士事務所｜相談先を探す層を取りにいく</span></a></li><li><a href="https://opus-plan.net/works/"><span class="om-mini__thumb"><img src="https://opus-plan.net/wp-content/uploads/2022/11/%E5%AE%9F%E7%B8%BE%E4%B8%80%E8%A6%A7%EF%BC%BF%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88.webp" alt="" loading="lazy"></span><span class="om-mini__title">大阪市 飲食3店舗｜Googleマップの情報整備で来店を増やす</span></a></li></ul><p class="om-rel__all"><a href="https://opus-plan.net/works/">実績をすべて見る（8件）</a></p></div></div>
+    <p class="om-h">これまでの経歴</p><ul class="om-tl"><li>制作会社にてWebサイトのコーディング・WordPress構築に従事</li><li>中小企業から店舗サイトまで幅広いWeb実装を担当</li><li>現在、更新のしやすさと表示速度にこだわったフロントエンド実装を担当</li></ul>
+    <dl class="om-qa"><div class="om-qa__item"><dt>得意なことは？</dt><dd>WordPressテーマ構築・カスタマイズ／レスポンシブ対応／Core Web Vitals（表示速度）改善／アニメーション実装<span class="om-qa__sub">よく担当する業種：建設・リフォーム／医療・クリニック／店舗・サービス業</span></dd></div><div class="om-qa__item"><dt>よく受けるご相談は？</dt><dd><ul><li>スマホで見るとレイアウトが崩れてしまう</li><li>WordPressの更新や修正を自分たちでできるようにしたい</li><li>サイトの表示速度が遅く、離脱されていないか心配</li></ul></dd></div><div class="om-qa__item om-qa__item--wide"><dt>仕事で大事にしていることは？</dt><dd>見た目の再現性だけでなく、運用するお客様にとって「更新しやすい・壊れにくい」設計にすること。ユーザーにとってもストレスのない操作性を大切にしています。</dd></div></dl>
+    <div class="om-say"><span class="om-say__face"><img src="member-img/m3.jpg" alt="Ｈ.Ｉ" loading="lazy"></span><p class="om-say__txt">「こんな動きをつけたい」「更新しやすくしたい」など、Webサイトに関する細かなご要望もぜひお任せください。長く愛されるサイトを丁寧に形にします。</p></div>
+    
     <div class="om-cta"><p class="om-cta__note">ご相談はチームでお受けしています。<br class="om-sp-br">内容に合わせて、合うメンバーが対応します。</p><a href="https://opus-plan.net/contact">まずは気軽に相談する</a></div>
   </div>
 </dialog>
-<dialog class="om-modal" id="om-m4" aria-label="Ｍ.Ｔのプロフィール" autofocus>
+<dialog class="om-modal" id="om-m4" aria-label="Ｙ.Ｋのプロフィール" autofocus>
   <button type="button" class="om-modal__close">閉じる</button>
   <div class="om-modal__head">
-    <span class="om-snap"><span class="om-photo"><img src="member-img/m4.jpg" alt="Ｍ.Ｔ" loading="lazy"></span><span class="om-snap__cap">月に一度の宝塚観劇が楽しみ</span></span>
+    <span class="om-snap"><span class="om-photo"><img src="member-img/m4.jpg" alt="Ｙ.Ｋ" loading="lazy"></span><span class="om-snap__cap">休日の街歩きとグルメ探し</span></span>
     <div>
-      <p class="om-role">営業・カスタマーサクセス</p>
-      <p class="om-name">Ｍ.Ｔ</p>
+      <p class="om-role">営業</p>
+      <p class="om-name">Ｙ.Ｋ</p>
       
-      <p class="om-modal__catch">最初のお問い合わせから、毎月の定例まで窓口を担当します</p>
-      <span class="om-chips"><span class="om-chip">Web業界の経験 <b>6</b><i>年</i></span><span class="om-chip">受けてきたご相談 <b>300</b><i>件以上</i></span></span>
-      <span class="om-tags"><span>#初回のご相談</span><span>#お見積り</span><span>#定例の進行</span></span>
+      <p class="om-modal__catch">お客様の課題に寄り添い、最適なWeb活用プランをご提案します！</p>
+      <span class="om-chips"><span class="om-chip">法人営業・企画提案歴 <span class="om-chip__num"><b>12</b><i>年</i></span></span><span class="om-chip">ご相談・ご提案件数 <span class="om-chip__num"><b>150</b><i>社以上</i></span></span></span>
+      <span class="om-tags"><span>#課題ヒアリング</span><span>#企画提案</span><span>#導入サポート</span></span>
     </div>
   </div>
   <div class="om-modal__body">
-    <p class="om-h">これまでの経歴</p><ul class="om-tl"><li>広告代理店で営業として、中小企業のWeb広告の提案を担当</li><li>現在 オーパスプランで初回相談・お見積り・定例の進行を担当</li></ul>
-    <dl class="om-qa"><div class="om-qa__item"><dt>得意なことは？</dt><dd>ご予算に合わせたプランの組み立て、定例の進行<span class="om-qa__sub">よく担当する業種：飲食／美容・サロン／小売</span><span class="om-qa__sub">資格：Google 広告認定資格</span></dd></div><div class="om-qa__item"><dt>よく受けるご相談は？</dt><dd><ul><li>費用の目安を知りたい</li><li>他社の見積もりと比べたい</li><li>社内の稟議用に資料がほしい</li></ul></dd></div><div class="om-qa__item om-qa__item--wide"><dt>仕事で大事にしていることは？</dt><dd>ご予算と社内の事情をうかがったうえで、無理のない進め方を一緒に考えること。</dd></div></dl>
-    <div class="om-say"><span class="om-say__face"><img src="member-img/m4.jpg" alt="Ｍ.Ｔ" loading="lazy"></span><p class="om-say__txt">「こんなことを聞いてもいいのかな」という段階でも、お気軽にご連絡ください。</p></div>
+    <p class="om-h">これまでの経歴</p><ul class="om-tl"><li>法人向けソリューション営業として中小企業の課題解決に従事</li><li>Web集客や業務改善の提案を通じて多数の企業を支援</li><li>現在、お客様の事業フェーズに合わせたWebマーケティング提案・導入サポートを担当</li></ul>
+    <dl class="om-qa"><div class="om-qa__item"><dt>得意なことは？</dt><dd>課題整理・要件定義／予算に応じた施策プランニング／初回ヒアリングから運用開始までの伴走支援<span class="om-qa__sub">よく担当する業種：BtoB・法人向けサービス／建設・不動産／士業／医療・クリニック</span></dd></div><div class="om-qa__item"><dt>よく受けるご相談は？</dt><dd><ul><li>Web集客を始めたいが、何から手をつければいいか分からない</li><li>今の予算でどこまでできるのか、まずは話を聞いてみたい</li><li>制作会社に頼んだが、うまく意図が伝わらず困っている</li></ul></dd></div><div class="om-qa__item om-qa__item--wide"><dt>仕事で大事にしていることは？</dt><dd>専門用語を使わず、分かりやすい言葉でお伝えすること。売り込みではなく、お客様の状況に本当に必要な選択肢を一緒に整理することを大切にしています。</dd></div></dl>
+    <div class="om-say"><span class="om-say__face"><img src="member-img/m4.jpg" alt="Ｙ.Ｋ" loading="lazy"></span><p class="om-say__txt">「まだ具体的に決まっていない」という段階でも大歓迎です。まずは雑談ベースでお話を伺いながら、貴社に合った一歩目を一緒に見つけていきましょう！</p></div>
     
     <div class="om-cta"><p class="om-cta__note">ご相談はチームでお受けしています。<br class="om-sp-br">内容に合わせて、合うメンバーが対応します。</p><a href="https://opus-plan.net/contact">まずは気軽に相談する</a></div>
   </div>
