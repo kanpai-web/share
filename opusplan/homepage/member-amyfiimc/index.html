@@ -82,7 +82,6 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@500;700&display=swap">
 <style>
 /* ===== メンバー紹介（わたしたちについてページ）・会社概要の導線ボタン om- ===== */
 .l-member{--navy:#000080;--navy-dp:#1b1464;--blue:#2b95ff;--tint:#eefaff;--ink:#363636;--ink-sub:#6b6b6b;--ink-faint:#9a9a9a;--line:#e1e8ee;--photo:#e2e7ea;
@@ -236,6 +235,68 @@ html.om-open{overflow:hidden}
 #about .l-member h2{font-size:36px;font-weight:bold}
 #about .l-member h2 span{font-size:14px;color:#1B1464;display:block;font-weight:normal}
 @media only screen and (max-width:479px){#about .l-member{margin-top:20px}#about .l-member h2{font-size:24px}}
+/* opus-plan.com のトンマナに合わせる（色・角・文字・ボタンを .com の部品の値に） */
+.l-member{--navy:#1B1464;--navy-dp:#000014;--blue:#1B1464;--tint:#F9F9F9;--ink:#000014;--ink-sub:#696969;--ink-faint:#838383;--line:#E3E3E3;--photo:#E1E8EA;
+  --orange:#FD9D27;--qa:#EEFAFF}
+.l-member .om-lead{font-size:16px;line-height:1.8;margin:30px 0 50px}
+.om-roman,.om-chip b,.om-qa dt::before,.om-rel__tab b{font-family:"Noto Sans JP",sans-serif}
+.om-snap__cap{color:#1B1464}
+/* 肩書き：紺の四角いラベル */
+.om-role{margin-top:20px;padding:4px 10px;border-radius:0;background:var(--navy);color:#fff;font-weight:bold;letter-spacing:.05em}
+.om-name{margin-top:12px;font-size:22px;font-weight:bold;color:var(--ink)}
+.om-roman{font-size:14px;font-weight:normal;color:var(--navy);letter-spacing:.05em}
+.om-catch{font-size:14px}
+.om-chip{border:0;border-radius:0;background:var(--tint);color:var(--ink-sub)}
+.om-chip b{font-size:17px;color:var(--navy)}
+.om-chip i{font-weight:bold;color:var(--ink)}
+.om-tags{font-weight:500;color:var(--navy)}
+/* 「プロフィールを見る」：.com の more-btn と同じ、点と線の矢印。ホバーで点が右へ */
+.om-more{gap:12px;font-size:13px;font-weight:normal;letter-spacing:2px;color:#231815}
+.om-more::after{width:32px;height:7px;border-radius:0;
+  background:radial-gradient(circle at 28.5px 3.5px,#231815 3.5px,transparent 4px),linear-gradient(#231815,#231815) 0 3px/100% 1px no-repeat;
+  transition:transform .4s cubic-bezier(.785,.135,.15,.86)}
+.om-card__btn:hover .om-more::after{transform:translateX(6px)}
+.om-card__btn:hover .om-name{color:var(--navy);text-decoration:none}
+.om-card__btn:focus-visible{outline-color:var(--navy);border-radius:0}
+
+/* 詳細：角を立てる。閉じるは .com の「ページの先頭へ」ボタンと同じ紺の枠。片側の辺だけに濃い色は付けない（オーナーの決まり） */
+.om-modal{border-radius:0;color:var(--ink)}
+.om-modal::backdrop{background:rgba(0,0,20,.6);backdrop-filter:none}
+.om-modal__close{border:3px solid var(--navy);border-radius:5px;box-shadow:none;transition:background .3s}
+.om-modal__close::before,.om-modal__close::after{left:10px;top:17px}
+.om-modal__close:hover{transform:none;background:var(--navy)}
+.om-modal__close:hover::before,.om-modal__close:hover::after{background:#fff}
+.om-modal__head{border-radius:0}
+.om-modal__head .om-role{background:var(--navy)}
+.om-modal .om-name{font-size:28px}
+.om-modal__catch{color:var(--navy)}
+/* 小見出し：.com のブログ横の見出し（ランキングなど）と同じ、飾りなしの18px太字＋下の余白 */
+.om-h{display:block;margin:0 0 20px;padding:0;font-size:18px;font-weight:bold;color:var(--ink)}
+.om-h::before{display:none}
+.om-tl li::before{left:3px;top:10px;width:7px;height:7px;border:0;background:var(--navy)}
+.om-tl li::after{left:6px;width:1px}
+/* Q&A：.com の「よくある質問」と同じ白い箱（角丸10px・グレーの影）、答えは薄い水色の箱 */
+.om-qa{gap:20px}
+.om-qa__item{padding:25px;border:0;border-radius:10px;background:#fff;box-shadow:0 0 6px 2px #E3E3E3}
+.om-qa dt{font-size:16px;color:var(--ink)}
+.om-qa dt::before{font-size:18px;font-weight:bold;color:var(--navy);line-height:1.4}
+.om-qa dd{margin-top:10px;padding:10px 15px;border-radius:10px;background:var(--qa)}
+.om-qa li::before{border-color:var(--navy)}
+.om-say__txt{border-radius:0 10px 10px 10px;background:var(--qa);font-family:"Noto Sans JP",sans-serif;font-weight:normal;font-size:15px;color:var(--ink)}
+.om-rel__tab[aria-selected="true"]{border-bottom-color:transparent}
+.om-rel__tab[aria-selected="true"] b{background:var(--navy);color:#fff}
+.om-mini__thumb{border-radius:0}
+/* 相談ボタン：.com の「ご相談・お見積り」と同じオレンジの四角いボタン。ホバーで白抜き */
+.om-cta{border-top:1px solid var(--line)}
+.om-cta a{padding:18px 56px;border:3px solid var(--orange);border-radius:0;background:var(--orange);font-size:16px;font-weight:bold;transition:all .3s}
+.om-cta a:hover{background:#fff;color:var(--orange)}
+@media screen and (max-width:599px){
+  .om-card{border-top:1px solid var(--line)}
+  .om-card__btn .om-more{padding-top:14px}
+  .om-modal{border-radius:0}
+  .om-qa__item{padding:20px}
+  .om-cta a{padding:16px 40px}
+}
 </style>
 </head>
 <!-- 以下HTML -->
