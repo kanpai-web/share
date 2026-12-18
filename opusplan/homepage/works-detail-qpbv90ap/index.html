@@ -102,7 +102,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 .cw-scr__copy i+i{width:72%;opacity:.75}
 .cw-scr__copy u{width:38%;height:12px;margin-top:4px;background:var(--cw-orange)}
 .cw-scr__row{flex:1;display:flex;gap:5%;padding:5% 6%}
-.cw-scr__row i{flex:1;background:#eef0f3;border-top:3px solid var(--c)}
+.cw-scr__row i{flex:1;background:linear-gradient(var(--c),var(--c)) 14% 22%/40% 12% no-repeat,#eef0f3;border-radius:2px}
 .cw-scr--center .cw-scr__copy{left:50%;transform:translate(-50%,-50%);align-items:center;text-align:center}
 .cw-scr--center .cw-scr__copy i{width:100%}
 .cw-scr--center .cw-scr__copy i+i{width:70%}
@@ -196,9 +196,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 .cw-mock__sp{position:absolute;right:2%;bottom:-6%;width:18%;aspect-ratio:9/19;border:6px solid #23242a;border-radius:16px;background:#23242a;box-shadow:0 10px 24px rgba(0,0,20,.25)}
 .cw-mock__sp .cw-scr{border-radius:10px}
 /* 3つの数字（制作期間・ページ数・公開後の変化） */
-.cw-facts{display:grid!important;grid-template-columns:repeat(3,1fr);margin:70px 0 0!important;border-top:3px solid var(--cw-navy);border-bottom:1px solid var(--cw-line)}
-.cw-facts > div{padding:22px 26px}
-.cw-facts > div+div{border-left:1px solid var(--cw-line)}
+.cw-facts{display:grid!important;grid-template-columns:repeat(3,1fr);gap:14px;margin:70px 0 0!important}
+.cw-facts > div{padding:22px 26px;background:#F6F7FB;border-radius:10px}
 .cw-facts dt{font-size:12px;font-weight:700;color:var(--cw-ink-sub);letter-spacing:.06em}
 .cw-facts dd{margin-top:8px;font-size:15px;color:var(--cw-ink-sub);line-height:1.5}
 .cw-facts dd strong{font-size:34px;font-weight:900;color:var(--cw-navy);letter-spacing:-.01em;font-feature-settings:"palt";margin-right:2px}
@@ -220,21 +219,28 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 .cw-hd__en{display:block;font-size:13px;font-weight:700;color:var(--cw-navy);letter-spacing:.18em}
 .cw-hd__ja{display:block;font-size:28px;font-weight:700;color:var(--cw-ink);line-height:1.4;margin-top:4px}
 .cw-hd::after{content:"";display:block;width:56px;height:4px;background:var(--cw-orange);margin-top:14px}
-.cw-h3{font-size:17px;font-weight:700;color:var(--cw-ink);margin:34px 0 14px;padding-left:12px;border-left:4px solid var(--cw-navy);line-height:1.4}
+.cw-h3{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700;color:var(--cw-ink);margin:34px 0 14px;line-height:1.4}
+.cw-h3::before{content:"";flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:var(--cw-navy)}
 .cw-text{font-size:16px;line-height:2}
 .cw-lead{font-size:19px;font-weight:700;line-height:1.85;color:var(--cw-ink)}
 .cw-list{list-style:none;margin:0;padding:0}
 .cw-list li{position:relative;font-size:15.5px;line-height:1.8;padding:13px 16px 13px 44px;background:var(--cw-bg);border-radius:5px;margin-bottom:8px}
 .cw-list li::before{content:"";position:absolute;left:17px;top:20px;width:13px;height:7px;border-left:2.5px solid var(--cw-navy);border-bottom:2.5px solid var(--cw-navy);transform:rotate(-45deg)}
-.cw-box{border:1px solid var(--cw-line);border-left:4px solid var(--cw-navy);border-radius:0 6px 6px 0;padding:16px 20px;margin-top:24px;background:#fff}
-.cw-box__l{display:block;font-size:12px;font-weight:700;color:var(--cw-navy);letter-spacing:.06em;margin-bottom:6px}
+.cw-box{border:1px solid var(--cw-line);border-radius:8px;padding:18px 22px;margin-top:24px;background:#fff}
+.cw-box__l{display:block;width:fit-content;font-size:12px;font-weight:700;line-height:1.4;color:var(--cw-navy);background:#eef0f8;border-radius:100px;padding:4px 12px;letter-spacing:.06em;margin-bottom:10px}
 .cw-box p{font-size:15.5px;line-height:1.9}
-.cw-box--why{border-left-color:var(--cw-orange);background:#fffaf2}
-.cw-box--why .cw-box__l{color:#c06a00}
+.cw-why{background:#FFF6EA;border-radius:6px;padding:44px 48px 40px;margin-top:56px}
+.cw-why__en{display:block;font-size:12.5px;font-weight:700;line-height:1;color:#D97A00;letter-spacing:.2em}
+.cw-why__ttl{font-size:26px;font-weight:700;line-height:1.5;color:var(--cw-navy);margin:12px 0 0;letter-spacing:.02em;word-break:auto-phrase;text-wrap:balance}
+.cw-why__list{list-style:none;margin:26px 0 0;padding:0}
+.cw-why__list li{display:flex;align-items:baseline;gap:24px;padding:22px 0;border-top:1px solid #F1DEC4}
+.cw-why__list li:last-child{padding-bottom:4px}
+.cw-why__no{flex:0 0 auto;font-size:40px;font-weight:300;line-height:1;color:var(--cw-orange);letter-spacing:.02em;font-feature-settings:"tnum"}
+.cw-why__t{flex:1;min-width:0;font-size:19px;font-weight:700;line-height:1.7;color:var(--cw-ink);word-break:auto-phrase;text-wrap:pretty}
 /* 制作の流れ */
-.cw-flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);border-top:2px solid var(--cw-navy)}
+.cw-flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--cw-line)}
 .cw-flow li{position:relative;padding:20px 20px 0 0}
-.cw-flow li::before{content:"";position:absolute;left:0;top:-7px;width:12px;height:12px;border-radius:50%;background:var(--cw-navy)}
+.cw-flow li::before{content:"";position:absolute;left:0;top:-6.5px;width:12px;height:12px;border-radius:50%;background:var(--cw-navy)}
 .cw-flow li+li{padding-left:20px}
 .cw-flow li+li::before{left:20px}
 .cw-flow__t{display:block;font-size:13px;font-weight:700;color:var(--cw-navy);letter-spacing:.04em;margin-bottom:6px}
@@ -268,10 +274,14 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 .cw-ba figcaption b{display:inline-block;font-size:12px;color:#fff;background:#8a8e99;padding:4px 10px;border-radius:2px}
 .cw-ba figure+figure figcaption b{background:var(--cw-navy)}
 /* お客様の声 */
-.cw-voice{position:relative;background:#fff;border:1px solid var(--cw-line);border-radius:10px;padding:34px 38px 26px}
-.cw-voice::before{content:"“";position:absolute;left:18px;top:-6px;font-size:76px;line-height:1;color:#e4e7f2;font-family:Georgia,serif}
-.cw-voice p{position:relative;font-size:16px;line-height:2.05}
-.cw-voice__who{margin-top:16px;padding-top:12px;border-top:1px solid var(--cw-line);font-size:13px;color:var(--cw-ink-sub);text-align:right}
+.cw-voice{display:flex;align-items:flex-start;gap:22px}
+.cw-voice__icon{flex:0 0 88px;width:88px;height:88px}
+.cw-voice__icon img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.cw-voice__body{flex:1;min-width:0}
+.cw-voice__bubble{position:relative;background:#EEF0F8;border-radius:14px;padding:24px 30px}
+.cw-voice__bubble::before{content:"";position:absolute;left:-13px;top:35px;width:14px;height:18px;background:#EEF0F8;clip-path:polygon(100% 0,0 50%,100% 100%)}
+.cw-voice p{font-size:16px;line-height:2.05;text-wrap:pretty}
+.cw-voice__who{margin-top:10px;font-size:13px;color:var(--cw-ink-sub);text-align:right}
 /* 公開後のサポート */
 .cw-support{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .cw-support > div{background:var(--cw-bg);border-radius:8px;padding:22px 24px}
@@ -300,23 +310,33 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
   .cw-mock__pc{border-width:7px;border-radius:7px}
   .cw-mock__pc::after{bottom:-26px;height:18px}
   .cw-mock__sp{border-width:4px;border-radius:10px}
-  .cw-facts{grid-template-columns:1fr;margin-top:50px}
-  .cw-facts > div{padding:16px 4px}
-  .cw-facts > div+div{border-left:0;border-top:1px solid var(--cw-line)}
+  .cw-facts{grid-template-columns:1fr;gap:10px;margin-top:50px}
+  .cw-facts > div{padding:16px 20px}
   .cw-facts dd strong{font-size:28px}
   .cw-sec{margin-bottom:60px}
   .cw-hd__ja{font-size:22px}
   .cw-lead{font-size:17px}
   .cw-text,.cw-list li,.cw-box p{font-size:15px}
-  .cw-flow{grid-template-columns:1fr;border-top:0;border-left:2px solid var(--cw-navy);margin-left:6px}
+  .cw-why{padding:30px 22px 26px;margin-top:44px}
+  .cw-why__en{font-size:12px;letter-spacing:.16em}
+  .cw-why__ttl{font-size:21px;margin-top:10px;letter-spacing:0}
+  .cw-why__list{margin-top:18px}
+  .cw-why__list li{gap:14px;padding:18px 0}
+  .cw-why__no{font-size:32px}
+  .cw-why__t{font-size:16.5px}
+  .cw-flow{grid-template-columns:1fr;border-top:0;border-left:1px solid var(--cw-line);margin-left:6px}
   .cw-flow li,.cw-flow li+li{padding:0 0 18px 20px}
-  .cw-flow li::before,.cw-flow li+li::before{left:-7px;top:3px}
+  .cw-flow li::before,.cw-flow li+li::before{left:-6.5px;top:3px}
   .cw-results{grid-template-columns:1fr}
   .cw-rcard,.cw-rcard:first-child{padding:18px 0}
   .cw-rcard+.cw-rcard{border-left:0;border-top:1px solid var(--cw-line)}
   .cw-rcard__k{min-height:0}
   .cw-ba{grid-template-columns:1fr;gap:34px}
-  .cw-voice{padding:28px 20px 20px}
+  .cw-voice{gap:12px}
+  .cw-voice__icon{flex-basis:56px;width:56px;height:56px}
+  .cw-voice__bubble{padding:16px 16px}
+  .cw-voice__bubble::before{top:19px}
+  .cw-voice p{font-size:15px;line-height:1.95}
   .cw-support{grid-template-columns:1fr}
   .cw-spec dl{grid-template-columns:1fr;gap:4px}
   .cw-rel{margin-top:70px;padding-top:40px}
@@ -554,7 +574,14 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
                 <li>自社でお知らせや施工事例を更新したい</li>
                 <li>採用ページを作りたい</li>
               </ul>
-              <div class="cw-box cw-box--why"><span class="cw-box__l">オーパスプランを選んでいただいた理由</span><p>対面で打ち合わせできること。パッケージプランで、費用と納期が最初から明確だったこと。</p></div>
+              <div class="cw-why">
+                <span class="cw-why__en">WHY OPUS PLAN</span>
+                <h3 class="cw-why__ttl">オーパスプランを選んでいただいた理由</h3>
+                <ol class="cw-why__list">
+                  <li><span class="cw-why__no">01</span><p class="cw-why__t">対面で打ち合わせできること</p></li>
+                  <li><span class="cw-why__no">02</span><p class="cw-why__t">パッケージプランで、費用と納期が最初から明確だったこと</p></li>
+                </ol>
+              </div>
             </section>
 
             <section class="cw-sec cwa-box"><span class="cwa-tag" aria-hidden="true">シート 3．制作のポイント（デザインの方針・行ったこと・制作の流れ・工夫した点・担当範囲）</span>
@@ -613,8 +640,11 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
             <section class="cw-sec cwa-box"><span class="cwa-tag" aria-hidden="true">シート 5．お客様の声</span>
               <div class="cw-hd"><span class="cw-hd__en">VOICE</span><span class="cw-hd__ja">お客様の声</span></div>
               <div class="cw-voice">
-                <p>何を載せればいいか分からない状態でしたが、写真撮影から原稿まで一緒に考えてもらえたので、思っていた以上のサイトになりました。</p>
-                <div class="cw-voice__who">代表取締役 ◯◯ 様</div>
+                <span class="cw-voice__icon"><img src="voice-img/voice-3.jpg" alt="" width="256" height="256"></span>
+                <div class="cw-voice__body">
+                  <div class="cw-voice__bubble"><p>何を載せればいいか分からない状態でしたが、写真撮影から原稿まで一緒に考えてもらえたので、思っていた以上のサイトになりました。</p></div>
+                  <div class="cw-voice__who">代表取締役 ◯◯ 様</div>
+                </div>
               </div>
             </section>
 
