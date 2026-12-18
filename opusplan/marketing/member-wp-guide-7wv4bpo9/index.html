@@ -113,6 +113,14 @@ footer.ft{text-align:center;color:var(--grey);font-size:12px;padding:30px 0 0}
   border-radius:3px;padding:1px 8px;margin-left:6px;vertical-align:1px;line-height:1.7}
 tr.is-chosen td{background:var(--paleO)}
 .sec--later{background:#FBFCFD}
+@media (min-width:861px){.flow{grid-template-columns:repeat(6,1fr)}}
+@media (max-width:600px){
+  .sec table{width:100%;table-layout:fixed}
+  .sec th,.sec td{width:auto !important;padding:8px;white-space:normal;overflow-wrap:anywhere}
+  .sec tr:first-child > :first-child:nth-last-child(2){width:36% !important}
+  .sec .mono,.sec a{word-break:break-all;overflow-wrap:anywhere}
+  pre.code{max-width:100%}
+}
 
 </style>
 </head>
@@ -120,51 +128,40 @@ tr.is-chosen td{background:var(--paleO)}
 <header class="hd"><div class="wrap">
   <p class="eyebrow">OPUS PLAN ─ MEMBER</p>
   <h1>メンバー紹介 WordPress掲載ガイド<br>「わたしたちについて」に載せるまでと、公開後に直すとき</h1>
-  <p class="sub">opus-plan.net の「わたしたちについて」・opus-plan.com の「オーパスプランについて」にメンバー紹介を新設するための手順書です。<br>
-  管理方法は案A（テンプレートに直接書く）です。コーダーさんにお願いする部分と、公開後に直すときの流れを分けて整理しました。</p>
-  <p class="meta">作成：2026年10月27日　／　更新：2026年12月17日　／　高寺　／　対象：opus-plan.net わたしたちについて（/aboutus）・会社概要（/company）、opus-plan.com オーパスプランについて（/aboutus/）・会社概要（/company/）</p>
+  <p class="sub">opus-plan.net の「わたしたちについて」・opus-plan.com の「オーパスプランについて」にメンバー紹介を新しく載せるための手順書です。<br>
+  板倉さんにお願いしたい作業と、公開後に直すときの流れをまとめています。</p>
+  <p class="meta">2026年12月18日　／　高寺　／　対象：opus-plan.net わたしたちについて（/aboutus）・会社概要（/company）、opus-plan.com オーパスプランについて（/aboutus/）・会社概要（/company/）</p>
 </div></header>
 
 <div class="wrap">
 
-<div class="warn">
-  <p class="warn__t">12/17 更新：変わったこと</p>
-  <ul>
-    <li><b>管理方法は案A（「わたしたちについて」のテンプレートに直接書く）に決まりました。</b>手順を案A前提に書き直しています（入力欄づくりは不要／プロフィールを直すときはコーダーさんに依頼）</li>
-    <li>プロフィールの<b>「書いたコラム」「担当した実績」は当面出さずに公開</b>します。投稿者欄・担当メンバーの手順は<a href="#later">「将来、投稿者を表示するときに行うこと」</a>に移しました</li>
-    <li><b>opus-plan.com にも同じ形で設置</b>します（/aboutus/ の代表あいさつの直後＋会社概要にボタン）。手順と完成イメージを追加しました</li>
-    <li>名前はイニシャル、資格は載せない（12/14 定例の決定）を反映しました</li>
-  </ul>
-</div>
-
-
 <section class="sec">
   <div class="sec__head"><span class="sec__no">1</span><h2>このガイドについて</h2></div>
-  <p class="lead">opus-plan.net の「わたしたちについて」ページ（/aboutus）と、opus-plan.com の「オーパスプランについて」ページ（/aboutus/）に「メンバー紹介」を新設し、それぞれの会社概要ページからはボタンで案内します。そのために必要な準備と、公開後に直すときの流れをまとめました。</p>
-  <p>完成イメージは、実際のページに新しいパーツを差し込んだ形で確認できます（記入シートの4名分の内容を反映済み。名前はイニシャル表記です）。</p>
+  <p class="lead">opus-plan.net の「わたしたちについて」ページ（/aboutus）と、opus-plan.com の「オーパスプランについて」ページ（/aboutus/）に「メンバー紹介」を新しく作り、それぞれの会社概要ページにボタンを置いて案内します。この手順書では、そのための作業と、公開後に直すときの流れを説明します。</p>
+  <p>完成イメージは、いまのページに新しいセクションを差し込んだ形で見られます。中身は記入シートの4名分で、名前はイニシャルにしています。</p>
   <table>
    <tr><th style="width:190px">.net 完成イメージ</th><td>わたしたちについて：<a href="https://kanpai-web.github.io/share/opusplan/marketing/member-sallgebk/">https://kanpai-web.github.io/share/opusplan/marketing/member-sallgebk/</a><br>会社概要のボタン：<a href="https://kanpai-web.github.io/share/opusplan/marketing/company-member-btn-q7v3kd2x/">https://kanpai-web.github.io/share/opusplan/marketing/company-member-btn-q7v3kd2x/</a></td></tr>
    <tr><th>.com 完成イメージ</th><td>オーパスプランについて：<a href="https://kanpai-web.github.io/share/opusplan/homepage/member-amyfiimc/">https://kanpai-web.github.io/share/opusplan/homepage/member-amyfiimc/</a><br>会社概要のボタン：<a href="https://kanpai-web.github.io/share/opusplan/homepage/company-member-btn-4r9m5chy/">https://kanpai-web.github.io/share/opusplan/homepage/company-member-btn-4r9m5chy/</a></td></tr>
    <tr><th>記入シート</th><td>（共有）タスク管理 ＞ メンバー紹介新設タブ</td></tr>
   </table>
   <div class="note">
-    <p class="note__t">先に結論</p>
-    <p>見た目のパーツ（CSS・マークアップ）は用意済みです。管理方法は<b>案A（テンプレートに直接書く）</b>に決まったので、コーダーさんにテンプレートへ直接書いていただけば公開できます。<b>メンバーのアカウント追加や、管理画面の入力欄づくりは不要です。</b></p>
-    <p>プロフィールの「担当した実績」「書いたコラム」は当面出しません。将来、投稿者を表示する動きになったときの手順は<a href="#later">第10章</a>に残しています。</p>
+    <p class="note__t">お願いしたいこと</p>
+    <p>CSS とマークアップはこちらで用意しています。板倉さんには、これを「わたしたちについて」のテンプレートに直接書いていただければ公開できます。<b>管理画面の入力欄づくりや、メンバーのアカウント追加はありません。</b></p>
+    <p>プロフィールの「担当した実績」「書いたコラム」は、今回は出しません。将来、投稿者を表示することになったときの手順は<a href="#later">第11章</a>にまとめています。</p>
   </div>
 </section>
 
 
 <section class="sec">
-  <div class="sec__head"><span class="sec__no">2</span><h2>メンバー情報の管理方法（案Aに決定）</h2></div>
-  <p class="lead">2026年12月17日、<b>案A（「わたしたちについて」のテンプレートに直接書く）</b>に決まりました。比較のため、検討した3案を残しています。</p>
+  <div class="sec__head"><span class="sec__no">2</span><h2>メンバー情報の管理方法（案A）</h2></div>
+  <p class="lead">メンバー情報は<b>案A（「わたしたちについて」のテンプレートに直接書く）</b>で管理します。検討した3案を参考に載せておきます。</p>
 <table>
  <tr><th style="width:90px"></th><th style="width:190px">方法</th><th>向いているケース</th><th style="width:260px">気をつけること</th></tr>
- <tr class="is-chosen"><td><b>案A</b><span class="badge">決定</span></td><td>「わたしたちについて」のテンプレートに<b>直接書く</b></td><td>4名程度で、入れ替えや修正がほとんど無い場合。最初の作業がいちばん少なく済みます</td><td><b>プロフィールを直すたびにコーダーさんへの依頼が発生します。</b>いまの人数なら回りますが、人が増える・こまめに直したい場合には向きません</td></tr>
+ <tr class="is-chosen"><td><b>案A</b><span class="badge">採用</span></td><td>「わたしたちについて」のテンプレートに<b>直接書く</b></td><td>4名程度で、入れ替えや修正がほとんど無い場合。最初の作業がいちばん少なく済みます</td><td><b>プロフィールを直すたびに、板倉さんへの依頼が発生します。</b>いまの人数なら回りますが、人が増えたり、こまめに直したくなったりした場合には向きません</td></tr>
  <tr><td><b>案B</b></td><td>WordPressの<b>ユーザーのプロフィール欄</b>に持たせる</td><td>載せる全員がコラムを書く場合。コラム末の「執筆者情報」と同じデータを使い回せます</td><td>記事を書かない人（営業の方など）にもアカウントが必要になります</td></tr>
  <tr><td><b>案C</b></td><td>カスタム投稿<b>「メンバー」</b>を作る</td><td>人数が増えることを見込む場合。記事一覧と同じ感覚でメンバーを追加・修正・並べ替えでき、アカウントを持たない人も載せられます</td><td>最初の実装が3案の中でいちばん多くなります。執筆者とのひも付けは「WordPressユーザー」を選ぶ欄で行います</td></tr>
 </table>
-<p style="font-size:13px;color:var(--grey)">※ 以降の手順はすべて案A前提です。opus-plan.net・opus-plan.com とも同じ方法です。人数が増えて管理画面から直したくなったときは、案B・案Cへの切り替えを改めてご相談ください。</p>
+<p style="font-size:13px;color:var(--grey)">※ 以降の手順はすべて案A前提です。opus-plan.net・opus-plan.com とも同じ方法です。人数が増えて管理画面から直したくなったときは、案B・案Cへの切り替えをご相談させてください。</p>
 </section>
 
 
@@ -173,13 +170,13 @@ tr.is-chosen td{background:var(--paleO)}
   <div class="who who--2">
   <div class="who__c">
     <p class="role">最初に1回＋直すとき</p>
-    <h4>コーダーさん</h4>
-    <ul><li>.net「わたしたちについて」のテンプレートにメンバー紹介を書く</li><li>.com「オーパスプランについて」のテンプレートにメンバー紹介を書く</li><li>両サイトの会社概要に「メンバー紹介」ボタンを置く</li><li>プロフィールの修正・メンバーの増減の依頼を受けて、テンプレートを直す</li></ul>
+    <h4>板倉さん</h4>
+    <ul><li>.net「わたしたちについて」のテンプレートにメンバー紹介を書く</li><li>.com「オーパスプランについて」のテンプレートにメンバー紹介を書く</li><li>両サイトの会社概要に「メンバー紹介」ボタンを置く</li><li>公開前のチェック</li><li>プロフィールの修正・メンバーの増減の依頼を受けて、テンプレートを直す</li></ul>
   </div>
   <div class="who__c">
     <p class="role">最初に1回＋直すとき</p>
     <h4>高寺</h4>
-    <ul><li>記入シートの内容を反映した入稿ファイル（CSS・マークアップ）を渡す</li><li>公開前のチェック</li><li>プロフィールを直したいときは、記入シートを更新してコーダーさんに依頼</li></ul>
+    <ul><li>入稿ファイル（CSS・マークアップ・写真）を Google ドライブでお渡しする</li><li>公開後のチェック</li><li>プロフィールを直したいときは、記入シートを更新して板倉さんに依頼する</li></ul>
   </div>
 </div>
 </section>
@@ -191,32 +188,38 @@ tr.is-chosen td{background:var(--paleO)}
     <div class="flow__s">
       <span class="flow__n">STEP 1</span>
       <p class="flow__t">入稿ファイルを渡す</p>
-      <p class="flow__d">記入シートの内容を反映したCSS・マークアップ</p>
+      <p class="flow__d">Google ドライブのフォルダでお渡しします</p>
       <p class="flow__who">高寺</p>
     </div>
     <div class="flow__s is-coder">
       <span class="flow__n">STEP 2</span>
       <p class="flow__t">opus-plan.net に設置</p>
       <p class="flow__d">わたしたちについて＋会社概要のボタン</p>
-      <p class="flow__who">コーダーさん・1回だけ</p>
+      <p class="flow__who">板倉さん・1回だけ</p>
     </div>
     <div class="flow__s is-coder">
       <span class="flow__n">STEP 3</span>
       <p class="flow__t">opus-plan.com に設置</p>
       <p class="flow__d">オーパスプランについて＋会社概要のボタン</p>
-      <p class="flow__who">コーダーさん・1回だけ</p>
+      <p class="flow__who">板倉さん・1回だけ</p>
     </div>
-    <div class="flow__s">
+    <div class="flow__s is-coder">
       <span class="flow__n">STEP 4</span>
       <p class="flow__t">公開前のチェック</p>
       <p class="flow__d">完成イメージと見比べる</p>
-      <p class="flow__who">高寺</p>
+      <p class="flow__who">板倉さん</p>
     </div>
     <div class="flow__s">
       <span class="flow__n">STEP 5</span>
+      <p class="flow__t">公開後のチェック</p>
+      <p class="flow__d">本番で完成イメージどおりか見る</p>
+      <p class="flow__who">高寺</p>
+    </div>
+    <div class="flow__s">
+      <span class="flow__n">STEP 6</span>
       <p class="flow__t">公開後に直すとき</p>
-      <p class="flow__d">記入シートを直してコーダーさんに依頼</p>
-      <p class="flow__who">高寺→コーダーさん</p>
+      <p class="flow__d">記入シートを直して板倉さんに依頼</p>
+      <p class="flow__who">高寺→板倉さん</p>
     </div>
   </div>
 </section>
@@ -224,73 +227,74 @@ tr.is-chosen td{background:var(--paleO)}
 
 <section class="sec">
   <div class="sec__head"><span class="sec__no">5</span><h2>STEP 1　入稿ファイルを渡す（高寺）</h2></div>
-  <p class="lead">記入シートの内容（4名分）は、マークアップに反映済みです。共有ドライブの「03．その他共有資料 ＞ 00．コーダーさん受け渡し」に置いてお渡しします。</p>
-<h3>opus-plan.net 用</h3>
+  <p class="lead">入稿ファイルは、下の Google ドライブのフォルダに入れてお渡しします。メンバー4名分の内容は、マークアップに入れてあります。</p>
+<table>
+ <tr><th style="width:190px">フォルダ</th><td><a href="https://drive.google.com/drive/folders/1PUhXb-ZjvlzXySmQo7g_wuA7MT8CClXN">https://drive.google.com/drive/folders/1PUhXb-ZjvlzXySmQo7g_wuA7MT8CClXN</a></td></tr>
+</table>
+<h3>net/（opus-plan.net 用）</h3>
 <table>
  <tr><th style="width:280px">ファイル</th><th>中身</th></tr>
- <tr><td class="mono">opus-member.css</td><td>メンバー紹介の追加スタイル（クラス名はすべて <span class="mono">om-</span> 始まり。既存テーマと衝突しません）</td></tr>
- <tr><td class="mono">メンバー紹介_マークアップ.html</td><td>セクション全体（カード4枚＋プロフィールの小窓）＋開閉のスクリプト。会社概要のボタンから飛んできたとき、見出しが固定ヘッダーに隠れないよう位置を合わせ直す処理も入っています（画像の読み込みでページの高さが変わり、ブラウザ任せだと行きすぎるため）</td></tr>
- <tr><td class="mono">会社概要_メンバー紹介ボタン_マークアップ.html</td><td>会社概要ページの「オーパスプランを知る」の横に並べる「メンバー紹介」ボタン</td></tr>
+ <tr><td class="mono">opus-member.css</td><td>メンバー紹介用の CSS です。クラス名はすべて <span class="mono">om-</span> 始まりなので、いまのテーマとはぶつかりません</td></tr>
+ <tr><td class="mono">メンバー紹介_マークアップ.html</td><td>セクション全体（カード4枚とプロフィールの小窓）と、開閉のスクリプトです。会社概要のボタンから飛んできたときに、見出しが固定ヘッダーに隠れないよう位置を合わせる処理も入っています</td></tr>
+ <tr><td class="mono">会社概要_メンバー紹介ボタン_マークアップ.html</td><td>会社概要ページの「オーパスプランを知る」の横に並べる「メンバー紹介」ボタンです</td></tr>
+ <tr><td class="mono">member-img/</td><td>メンバーの写真（<span class="mono">m1.jpg</span>〜<span class="mono">m4.jpg</span>）です。マークアップでは <span class="mono">member-img/m1.jpg</span> の形で書いているので、置き場所に合わせてパスを書き換えてください</td></tr>
 </table>
-<h3>opus-plan.com 用</h3>
-<p>見た目は完成イメージ（<a href="https://kanpai-web.github.io/share/opusplan/homepage/member-amyfiimc/">https://kanpai-web.github.io/share/opusplan/homepage/member-amyfiimc/</a>）のとおりです。<b>.com 用に分けた入稿ファイルはまだありません（要確認：完成イメージのページから切り出してお渡しするか、渡し方をコーダーさんと相談）。</b>中身のメンバー情報は .net と同じです。</p>
+<h3>com/（opus-plan.com 用）</h3>
+<p>.com は、完成イメージ（<a href="https://kanpai-web.github.io/share/opusplan/homepage/member-amyfiimc/">https://kanpai-web.github.io/share/opusplan/homepage/member-amyfiimc/</a>）のデータをまるごとお渡しします。</p>
+<table>
+ <tr><th style="width:280px">ファイル</th><th>中身</th></tr>
+ <tr><td class="mono">index.html</td><td>「オーパスプランについて」の完成イメージです</td></tr>
+ <tr><td class="mono">member-img/</td><td>メンバーの写真です</td></tr>
+ <tr><td class="mono">company-member-btn.html</td><td>会社概要の「メンバー紹介」ボタンの完成イメージです</td></tr>
+</table>
+<p>ここから、メンバー紹介のセクション（<span class="mono">section.l-member</span>）と、CSS（<span class="mono">om-</span> 始まりのもの）・スクリプトを切り出して使ってください。メンバー情報は .net と同じです。</p>
 </section>
 
 
 <section class="sec">
-  <div class="sec__head"><span class="sec__no">6</span><h2>STEP 2　opus-plan.net に設置する（コーダーさん）</h2></div>
-  <p class="lead">見た目は完成イメージのとおりです。マークアップとCSSは、そのまま<b>「わたしたちについて」のテンプレートに直接</b>書けるようにしてあります。</p>
+  <div class="sec__head"><span class="sec__no">6</span><h2>STEP 2　opus-plan.net に設置する（板倉さん）</h2></div>
+  <p class="lead">見た目は完成イメージのとおりです。マークアップと CSS は、そのまま<b>「わたしたちについて」のテンプレートに直接</b>書ける形にしています。</p>
 <h3>入れる場所</h3>
-<p>「わたしたちについて」ページの代表メッセージ（<span class="mono">&lt;section class="l-message"&gt;</span>）の直後、お問い合わせ（<span class="mono">&lt;section class="l-contact"&gt;</span>）の手前です。<span class="mono">id="member"</span> は会社概要のボタンの飛び先なので変えないでください。</p>
+<p>「わたしたちについて」ページの代表メッセージ（<span class="mono">&lt;section class="l-message"&gt;</span>）の直後、お問い合わせ（<span class="mono">&lt;section class="l-contact"&gt;</span>）の手前に入れてください。<span class="mono">id="member"</span> は会社概要のボタンの飛び先なので、変えないでください。</p>
 <h3>会社概要ページのボタン</h3>
-<p>「オーパスプランを知る」ボタンを、2つ並びのマークアップ（<span class="mono">.om-btns</span>）に置き換えます。「メンバー紹介」は <span class="mono">/aboutus#member</span> へ飛びます。スマホでは縦に並びます。</p>
+<p>「オーパスプランを知る」ボタンを、2つ並びのマークアップ（<span class="mono">.om-btns</span>）に置き換えてください。「メンバー紹介」は <span class="mono">/aboutus#member</span> へ飛びます。スマホでは縦に並びます。</p>
 <h3>手書き風の文字（フォントの追加）</h3>
 <p>写真の下のひとことと吹き出しに、Google Fonts の <b>Klee One</b> を使っています。「わたしたちについて」ページの <span class="mono">&lt;head&gt;</span> で読み込んでください。</p>
 <div class="codehead"><span>head に追加</span><button class="btn btn--s" data-copy="c1">コピー</button></div><pre class="code" id="c1">&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Klee+One:wght@600&amp;display=swap&quot;&gt;</pre>
 <h3>載せる内容の決まり</h3>
 <ul>
-  <li>メンバーはマークアップに書いてある順に並びます（並べ替え・追加・削除はテンプレートを直接直します）</li>
-  <li>名前はイニシャルで、「Ｔ.Ｙ」の形（英字は全角・間の点は半角）です。資格は載せません（12/14 定例の決定）</li>
+  <li>メンバーはマークアップに書いてある順に並びます。並べ替え・追加・削除は、テンプレートを直接直してください</li>
+  <li>名前はイニシャルで、「Ｔ.Ｙ」の形にしています（英字は全角、間の点は半角）。資格は載せません</li>
   <li>プロフィールの「担当した実績」「書いたコラム」は出しません。マークアップにも入っていません</li>
 </ul>
 <div class="note">
   <p class="note__t">相談ボタンについて</p>
-  <p>プロフィール最下部のボタンは「まずは気軽に相談する」で、お問い合わせページ（<span class="mono">https://opus-plan.net/contact</span>）への通常のリンクです。<b>指名制ではない</b>ことが伝わるよう、上に「ご相談はチームでお受けしています」の一文を添えています。</p>
+  <p>プロフィール最下部の「まずは気軽に相談する」ボタンは、お問い合わせページ（<span class="mono">https://opus-plan.net/contact</span>）への通常のリンクです。指名制ではないことが伝わるよう、上に「ご相談はチームでお受けしています」の一文を入れています。</p>
 </div>
 </section>
 
 
 <section class="sec">
-  <div class="sec__head"><span class="sec__no">7</span><h2>STEP 3　opus-plan.com に設置する（コーダーさん）</h2></div>
-  <p class="lead">.net と同じメンバー紹介を、.com にも<b>テンプレートに直接</b>書きます。中身（メンバー・文言）は .net と同じで、見た目だけ .com に合わせています。</p>
+  <div class="sec__head"><span class="sec__no">7</span><h2>STEP 3　opus-plan.com に設置する（板倉さん）</h2></div>
+  <p class="lead">.net と同じメンバー紹介を、.com の「オーパスプランについて」のテンプレートにも直接書いてください。メンバーや文言は .net と同じで、見た目は .com に合わせています。</p>
 <table>
  <tr><th style="width:190px">完成イメージ</th><td>オーパスプランについて：<a href="https://kanpai-web.github.io/share/opusplan/homepage/member-amyfiimc/">https://kanpai-web.github.io/share/opusplan/homepage/member-amyfiimc/</a><br>会社概要のボタン：<a href="https://kanpai-web.github.io/share/opusplan/homepage/company-member-btn-4r9m5chy/">https://kanpai-web.github.io/share/opusplan/homepage/company-member-btn-4r9m5chy/</a></td></tr>
 </table>
 <h3>入れる場所</h3>
-<p>「オーパスプランについて」ページ（/aboutus/）の代表あいさつ（<span class="mono">&lt;section class="greeting"&gt;</span>）の直後、サービス一覧（<span class="mono">&lt;section class="service-menu"&gt;</span>）の手前です。セクションは <span class="mono">&lt;section class="l-member" id="member"&gt;</span> で、<span class="mono">id="member"</span> は会社概要のボタンの飛び先なので変えないでください。</p>
+<p>「オーパスプランについて」ページ（/aboutus/）の代表あいさつ（<span class="mono">&lt;section class="greeting"&gt;</span>）の直後、サービス一覧（<span class="mono">&lt;section class="service-menu"&gt;</span>）の手前に入れてください。セクションは <span class="mono">&lt;section class="l-member" id="member"&gt;</span> です。<span class="mono">id="member"</span> は会社概要のボタンの飛び先なので、変えないでください。</p>
 <h3>見出し</h3>
 <p>ほかのセクション（ADVANTAGE・GREETING）と同じ形で、<span class="mono">&lt;h2&gt;&lt;span&gt;MEMBER&lt;/span&gt;メンバー紹介&lt;/h2&gt;</span> にしています。大きさもテーマの見出しと同じです。</p>
-<h3>見た目（.com に合わせたところ）</h3>
-<table>
- <tr><th style="width:190px">部分</th><th>.com での見た目</th></tr>
- <tr><td>色</td><td>紺 <span class="mono">#1B1464</span>・文字 <span class="mono">#000014</span>・アクセントのオレンジ <span class="mono">#FD9D27</span>・薄いグレー <span class="mono">#F9F9F9</span>・線 <span class="mono">#E3E3E3</span></td></tr>
- <tr><td>文字</td><td>英字・数字も .com と同じ Noto Sans JP。写真の下のひとことだけ .net と同じ手書き風（Klee One）</td></tr>
- <tr><td>写真まわり</td><td>ポラロイド風の白い枠・影・1枚ずつの傾き・マステ・手書きのひとことは <b>.net と同じ</b></td></tr>
- <tr><td>カード</td><td>肩書きは紺の四角いラベル。「プロフィールを見る」は .com の「もっと見る」ボタンと同じ、点と線の矢印</td></tr>
- <tr><td>プロフィールの小窓</td><td>角なし。閉じるボタンは「ページの先頭へ」と同じ紺の枠。Q&amp;A は「よくある質問」と同じ白い箱。相談ボタンは「ご相談・お見積り」と同じオレンジの四角いボタン</td></tr>
- <tr><td>線の使い方</td><td>左だけ・上だけなど、片側の辺だけに濃い色の線は付けません</td></tr>
-</table>
 <p>Klee One の読み込み（STEP 2 と同じ1行）を、「オーパスプランについて」ページの <span class="mono">&lt;head&gt;</span> にも入れてください。</p>
 <h3>相談ボタンのリンク先</h3>
-<p>プロフィール最下部の「まずは気軽に相談する」は、完成イメージでは .com の「ご相談・お見積り」（<span class="mono">https://opus-plan.com/ask/</span>）に向けています（要確認：このリンク先でよいか）。</p>
+<p>プロフィール最下部の「まずは気軽に相談する」は、.com の「ご相談・お見積り」（<span class="mono">https://opus-plan.com/ask/</span>）へのリンクにしてください。</p>
 <h3>会社概要ページのボタン</h3>
-<p>会社概要（/company/）の「オーパスプランを知る」ボタンの横に「メンバー紹介」ボタンを並べます。どちらも .com の「もっと見る」ボタン（<span class="mono">.more-btn-wrap</span>）と同じ形で、2つを <span class="mono">.om-btns</span> で囲んで横に並べます。「メンバー紹介」は <span class="mono">/aboutus/#member</span> へ飛びます。スマホ（599px以下）では縦に並びます。</p>
+<p>会社概要（/company/）の「オーパスプランを知る」ボタンの横に、「メンバー紹介」ボタンを並べてください。どちらも .com の「もっと見る」ボタン（<span class="mono">.more-btn-wrap</span>）と同じ形で、2つを <span class="mono">.om-btns</span> で囲んで横に並べます。「メンバー紹介」は <span class="mono">/aboutus/#member</span> へ飛びます。スマホ（599px以下）では縦に並びます。</p>
 </section>
 
 
 <section class="sec">
-  <div class="sec__head"><span class="sec__no">8</span><h2>STEP 4　公開前のチェック（高寺）</h2></div>
-  <p class="lead">完成イメージと見比べながら、.net・.com の両方で確認してください。</p>
+  <div class="sec__head"><span class="sec__no">8</span><h2>STEP 4　公開前のチェック（板倉さん）</h2></div>
+  <p class="lead">公開する前に、完成イメージと見比べながら .net・.com の両方で確認をお願いします。</p>
   <h3>opus-plan.net</h3>
   <ul class="chk">
     <li>「わたしたちについて」の代表メッセージの下・お問い合わせの上に「MEMBER／メンバー紹介」が出ている</li>
@@ -317,27 +321,33 @@ tr.is-chosen td{background:var(--paleO)}
 
 
 <section class="sec">
-  <div class="sec__head"><span class="sec__no">9</span><h2>STEP 5　公開後に直すとき</h2></div>
-  <p class="lead">案Aでは、プロフィールはテンプレートに直接書いてあるため、管理画面からは直せません。直すときは高寺からコーダーさんに依頼します。</p>
+  <div class="sec__head"><span class="sec__no">9</span><h2>STEP 5　公開後のチェック（高寺）</h2></div>
+  <p class="lead">公開したら、高寺が本番の .net・.com を見て、完成イメージどおりになっているか確認します。気になるところがあれば、板倉さんにご連絡します。</p>
+</section>
+
+
+<section class="sec">
+  <div class="sec__head"><span class="sec__no">10</span><h2>STEP 6　公開後に直すとき</h2></div>
+  <p class="lead">プロフィールはテンプレートに直接書いてあるので、管理画面からは直せません。直すときは、高寺から板倉さんにお願いします。</p>
 <table>
  <tr><th style="width:190px">タイミング</th><th>やること</th><th style="width:260px">気をつけること</th></tr>
- <tr><td><b>プロフィールを直すとき</b></td><td>高寺が記入シートを更新 → 直したマークアップを渡して、コーダーさんに依頼</td><td rowspan="3"><b>.net と .com の両方を直します。</b>メンバー情報は両サイトで同じです</td></tr>
- <tr><td><b>メンバーが増えたとき</b></td><td>記入シートに追加 → カード・小窓を1人分足したマークアップを渡して、コーダーさんに依頼</td></tr>
- <tr><td><b>退職・異動のとき</b></td><td>その人のカード・小窓をテンプレートから外すよう、コーダーさんに依頼</td></tr>
+ <tr><td><b>プロフィールを直すとき</b></td><td>高寺が記入シートを更新し、直したマークアップをお渡しします。テンプレートの差し替えをお願いします</td><td rowspan="3"><b>.net と .com の両方を直してください。</b>メンバー情報は両サイトで同じです</td></tr>
+ <tr><td><b>メンバーが増えたとき</b></td><td>高寺が記入シートに追加し、カードと小窓を1人分足したマークアップをお渡しします。テンプレートへの追加をお願いします</td></tr>
+ <tr><td><b>退職・異動のとき</b></td><td>その人のカードと小窓を、テンプレートから外してください。高寺からご連絡します</td></tr>
 </table>
 </section>
 
 
 <section class="sec sec--later" id="later">
-  <div class="sec__head"><span class="sec__no">10</span><h2>将来、投稿者を表示する動きになったら行うこと</h2></div>
-  <p class="lead"><b>いまは行いません。</b>プロフィールの「書いたコラム」「担当した実績」は当面出さずに公開します（2026年12月16日に決定）。将来、コラムの投稿者や実績の担当メンバーを表示することになったら、この章の手順で追加します。opus-plan.com でも行うかは、そのときに決めます（要確認）。</p>
+  <div class="sec__head"><span class="sec__no">11</span><h2>将来、投稿者を表示するときに行うこと</h2></div>
+  <p class="lead"><b>今回は行いません。</b>プロフィールの「書いたコラム」「担当した実績」は、当面出さずに公開します。将来、コラムの投稿者や実績の担当メンバーを表示することになったら、この章の手順で追加してください。.com でも行うかは、そのときに決めます。</p>
 
-<h3>本番サイト（opus-plan.net）を調べて分かったこと</h3>
+<h3>いまの opus-plan.net の状態（2026年12月時点）</h3>
 <table>
  <tr><th style="width:240px">調べたこと</th><th>分かったこと</th></tr>
  <tr><td>コラム・実績の「投稿者」</td><td><b>どちらも投稿者を持たない作り</b>になっています（REST API の応答に author がありません）。「この人が書いたコラム」を自動で出すには、投稿者欄を有効にする必要があります（下の②）</td></tr>
  <tr><td>実績の「担当者」</td><td>担当を表す項目はありません。<b>「担当メンバー」の分類を新しく作ります</b>（下の③）</td></tr>
- <tr><td>WordPressのユーザー</td><td>現在2アカウント（opusplan／渡邉さん）。コラムを書くメンバーの数だけアカウントを追加します（下の①）</td></tr>
+ <tr><td>WordPressのユーザー</td><td>2アカウント（opusplan／渡邉さん）。コラムを書くメンバーの数だけアカウントを追加します（下の①）</td></tr>
  <tr><td>ユーザー一覧の公開状態</td><td><span class="mono">/wp-json/wp/v2/users</span> で、<b>ログインに使う名前が外部から見える状態</b>です。アカウントを増やす前に、表示しないよう設定するのがおすすめです（下の④）</td></tr>
 </table>
 
@@ -356,7 +366,7 @@ tr.is-chosen td{background:var(--paleO)}
   <p><b>アカウントは削除しないでください。</b>削除すると、その人が書いたコラムの投稿者を別の人に付け替えるよう求められ、執筆者の情報が失われます。権限を「購読者」に下げる運用にします。</p>
 </div>
 
-<h3>② コラムと実績に「投稿者」欄を追加（コーダーさん）</h3>
+<h3>② コラムと実績に「投稿者」欄を追加（板倉さん）</h3>
 <p>いまはどちらの編集画面にも投稿者欄がありません。コラムは、これで<b>「書いた人」から自動でプロフィールに並べられる</b>ようになります。</p>
 <div class="codehead"><span>functions.php（投稿者欄の追加）</span><button class="btn btn--s" data-copy="c2">コピー</button></div><pre class="code" id="c2">// functions.php
 // コラム（blog）と実績（works）に「投稿者」欄を追加する
@@ -372,7 +382,7 @@ add_action( &#x27;pre_get_posts&#x27;, function ( $q ) {
     }
 } );</pre>
 
-<h3>③ 実績に「担当メンバー」の分類を追加（コーダーさん）</h3>
+<h3>③ 実績に「担当メンバー」の分類を追加（板倉さん）</h3>
 <p>実績は複数人で担当することがあるため、投稿者ではなく<b>チェックで複数選べる分類</b>にします。ターム（選択肢）のスラッグは、①のユーザー名と同じ綴りにしてください（例：ユーザー名 <span class="mono">TY</span> ＝ ターム <span class="mono">ty</span>。スラッグは自動で小文字になるため、大文字・小文字の違いは気にしなくて大丈夫です）。</p>
 <div class="codehead"><span>functions.php（担当メンバー）</span><button class="btn btn--s" data-copy="c3">コピー</button></div><pre class="code" id="c3">// functions.php
 // 実績の「担当メンバー」（チェックで複数選択）
@@ -387,7 +397,7 @@ add_action( &#x27;init&#x27;, function () {
 } );</pre>
 <p style="font-size:13px;color:var(--grey)">※ 業種・成果の分類追加（実績ガイドの STEP 2）と同じ場所に書いていただくと管理しやすいです。</p>
 
-<h3>④ ユーザー一覧を外部から見えないようにする（コーダーさん）</h3>
+<h3>④ ユーザー一覧を外部から見えないようにする（板倉さん）</h3>
 <p>アカウントを増やす前に入れておくのがおすすめです。セキュリティ系のプラグインで同じ設定ができる場合は、そちらでも構いません。</p>
 <div class="codehead"><span>functions.php（ユーザー一覧の非公開）</span><button class="btn btn--s" data-copy="c4">コピー</button></div><pre class="code" id="c4">// functions.php
 // ユーザー一覧を外部から見えないようにする（ログインしていない場合）
@@ -409,7 +419,7 @@ add_filter( &#x27;rest_endpoints&#x27;, function ( $endpoints ) {
   <p>コラムの一覧画面で記事にチェックを入れ、「一括操作 ＞ 編集」から投稿者をまとめて変更できます（②の投稿者欄が追加されたあとに使えます）。</p>
 </div>
 
-<h3>⑥ プロフィールに最新3件を自動で出す（コーダーさん）</h3>
+<h3>⑥ プロフィールに最新3件を自動で出す（板倉さん）</h3>
 <p>プロフィールの小窓の下部に、タブで切り替えて<b>最新3件だけ</b>を小さなカードで出します。4件目以降は一覧ページへのリンクにします。案Aでは、メンバーごとのユーザーIDとタームのスラッグをテンプレートに直接書きます。</p>
 <div class="codehead"><span>参考実装（最新3件と件数）</span><button class="btn btn--s" data-copy="c5">コピー</button></div><pre class="code" id="c5">// わたしたちについてテンプレート：メンバー1人ぶんの「担当した実績」「書いたコラム」
 // $user_id … メンバーのWordPressユーザーID／$slug … 担当メンバーのタームのスラッグ
@@ -452,7 +462,7 @@ $columns_all   = get_author_posts_url( $user_id );
 </table>
 <p>この2点は、コラムの入稿ガイド（<a href="https://kanpai-web.github.io/share/opusplan/marketing/wp-entry-guide-m4ty8qbz/">STEP 4・5</a>）と実績ガイド（<a href="https://kanpai-web.github.io/share/opusplan/marketing/works-wp-guide-rxwcgxrt/">STEP 3・公開前チェック</a>）にも書いてあります。</p>
 
-<h3>⑧ そのときの公開前チェック</h3>
+<h3>⑧ そのときの公開前チェック（板倉さん）</h3>
 <ul class="chk">
   <li>「担当した実績」「書いたコラム」のタブが切り替わり、件数が実際の数と合っている</li>
   <li>4件以上ある人だけ「すべて見る（◯件）」が出て、一覧ページに遷移する</li>
@@ -463,7 +473,7 @@ $columns_all   = get_author_posts_url( $user_id );
 
 </div>
 
-<footer class="ft"><div class="wrap">高寺　／　2026-10-27 作成　／　2026-12-17 更新</div></footer>
+<footer class="ft"><div class="wrap">高寺　／　2026-12-18</div></footer>
 
 <script>
 document.addEventListener('click', function(e){
@@ -486,7 +496,7 @@ document.addEventListener('click', function(e){
     var done=false;
     try { done = document.execCommand('copy'); } catch(err) { done=false; }
     document.body.removeChild(ta);
-    if(done) ok(); else alert('コピーできませんでした。_入稿用 フォルダのファイルから直接コピーしてください。');
+    if(done) ok(); else alert('コピーできませんでした。もう一度お試しいただくか、コードを選んでコピーしてください。');
   }
   if (navigator.clipboard && window.isSecureContext) {
     navigator.clipboard.writeText(text).then(ok).catch(legacy);
