@@ -277,6 +277,16 @@ html,body{overflow-x:clip}
 @media screen and (max-width:600px){
   .ow-rel__track > .owl-card{flex:0 0 260px;width:260px}
 }
+/* 2026-12-22 追加：スマホ幅で上のタイトル・タグ部分、本文（SUMMARY・PROBLEM 以下）と関連実績の左右の余白を 20px に。
+   テーマの .container は 600px 以上で左右 20px、599px 以下で 10px（works.css）。
+   599px 以下だけ 10px 足して、タブレット・PC と同じ 20px にそろえる。PC 表示は変わらない */
+@media screen and (max-width:599px){
+  .l-work .p-work__inner{padding-left:10px;padding-right:10px}
+  .p-work__detail{padding-left:10px;padding-right:10px}
+  .p-work__detail .ow-reason{padding-left:20px;padding-right:20px}
+  .l-results .l-results__container .p-heading{padding-left:20px} /* テーマの .l-results__container .p-heading{padding-left:10px} より強く */
+  .l-results .ow-rel{padding-left:20px}
+}
 
 
 /* ========== 実績一覧ページ ========== */

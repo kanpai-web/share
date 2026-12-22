@@ -277,6 +277,16 @@ html,body{overflow-x:clip}
 @media screen and (max-width:600px){
   .ow-rel__track > .owl-card{flex:0 0 260px;width:260px}
 }
+/* 2026-12-22 追加：スマホ幅で上のタイトル・タグ部分、本文（SUMMARY・PROBLEM 以下）と関連実績の左右の余白を 20px に。
+   テーマの .container は 600px 以上で左右 20px、599px 以下で 10px（works.css）。
+   599px 以下だけ 10px 足して、タブレット・PC と同じ 20px にそろえる。PC 表示は変わらない */
+@media screen and (max-width:599px){
+  .l-work .p-work__inner{padding-left:10px;padding-right:10px}
+  .p-work__detail{padding-left:10px;padding-right:10px}
+  .p-work__detail .ow-reason{padding-left:20px;padding-right:20px}
+  .l-results .l-results__container .p-heading{padding-left:20px} /* テーマの .l-results__container .p-heading{padding-left:10px} より強く */
+  .l-results .ow-rel{padding-left:20px}
+}
 
 
 /* ========== 実績一覧ページ ========== */
@@ -950,7 +960,12 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
     // カードは2周ぶん並べてある。位置は常に 0〜半分 の範囲に収めて扱う
     // （0 と「半分」は見た目が同じなので、両方向から戻すと行き来して震える。
     //   戻すのは前向きの1方向だけにして、後ろ向きは動かす前に先回りして飛ばす）
-    function half(){ return t.scrollWidth / 2; }
+    // 2026-12-22 修正：2周の間にもすき間（gap）が1つ入るので、1周の長さは (全体の幅＋gap)÷2。
+    //   以前は 全体の幅÷2 で、1周するごとにカードが gap の半分（12px）ずつ左へずれていた
+    function half(){
+      var gap = parseFloat(getComputedStyle(t).columnGap || getComputedStyle(t).gap) || 0;
+      return (t.scrollWidth + gap) / 2;
+    }
     // 画面が広くてカード全部が収まってしまうときは、ループさせず素直に端で止める
     function canLoop(){ return t.scrollWidth - t.clientWidth > half(); }
     var animating = false, timer = null;
