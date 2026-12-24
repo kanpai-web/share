@@ -97,16 +97,9 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
    対象：実績一覧（works アーカイブ）＋ 実績詳細（works 本文）
    作成：2026-10-22 ／ 高寺
    ------------------------------------------------------------
-   【テンプレートへの追加のお願い】
-   ① 実績詳細：本文（the_content）が出力されていないため追加してください。
-      p-work__content-area（実績エリア）の直後に置きます。
-
-        <?php if ( get_the_content() ) : ?>
-          <div class="p-work__detail"><?php the_content(); ?></div>
-        <?php endif; ?>
-
-   ② 実績一覧：絞り込みUIとカードのマークアップは
-      「実績一覧_マークアップ.html」をご参照ください。
+   【使い方】
+   テンプレートの直し方・読み込み方は、手順書
+   （00_はじめにお読みください.html）の STEP 1〜5 をご覧ください。
 
    ・クラス名はすべて ow-（詳細）／ owl-（一覧）で始めています。
      既存のクラスとは重複しないため、他ページへの影響はありません。
@@ -361,6 +354,7 @@ html,body{overflow-x:clip}
 /* 確認用（赤字） */
 .op-diff{color:#D0021B!important}
 del.op-diff{text-decoration:line-through}
+.owl-chip.is-on .op-diff{color:#fff!important}
 .op-diff-legend{border:1px dashed #D0021B;background:#FFF5F5;padding:10px 14px;margin:0 0 24px;font-size:14px;line-height:1.7;color:#333}
 </style>
 <meta name="robots" content="noindex,nofollow">
@@ -472,8 +466,8 @@ del.op-diff{text-decoration:line-through}
             <p class="p-work__content-kind">A社（記念品・トロフィー販売／大阪府）</p>
             <p class="p-work__content-kind">ECサイト（通販サイト）</p>
             <div class="p-work__content-cat">
-              <a class="c-cat" href="https://opus-plan.net/works/">大阪府</a>
-              <a class="c-cat p-results__btn" href="https://opus-plan.net/works/seo/">SEO対策</a><a class="c-cat p-results__btn" href="https://opus-plan.net/works/">UI/UX改善コンサルティング</a>
+              <a class="c-cat" href="../works-net-list-1zk9kk1q/?f_area=osaka">大阪府</a>
+              <a class="c-cat p-results__btn" href="../works-net-list-1zk9kk1q/?f_svc=seo">SEO対策</a><a class="c-cat p-results__btn" href="../works-net-list-1zk9kk1q/?f_svc=uiux">UI/UX改善コンサルティング</a>
             </div>
           </div>
         </div>
@@ -557,12 +551,12 @@ del.op-diff{text-decoration:line-through}
 
     <div class="ow-rel">
   <div class="ow-rel__track" data-rel-loop>
-          <div class="owl-card" data-ind="reuse" data-area="hyogo" data-svc="seo" data-res="access">
+          <div class="owl-card" data-ind="retail" data-area="hyogo" data-svc="seo ads meo uiux sns build" data-res="access">
             <a class="owl-card__thumblink" href="12.html" tabindex="-1" aria-hidden="true">
               <span class="owl-card__thumb"><img src="https://opus-plan.net/wp-content/uploads/2026/10/%E5%8F%A4%E7%BE%8E%E8%A1%93-%E5%AF%BF%E6%B0%B8%E5%A0%82%E3%81%AE%E5%85%AC%E5%BC%8F%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8-2-1024x576.png" alt="" loading="lazy"></span>
             </a>
             <div class="owl-card__body">            <div class="owl-card__tags">
-              <span class="owl-tag"><span class="op-diff">買取・リユース</span></span><span class="owl-tag">兵庫県</span><span class="owl-tag owl-tag--svc">SEO対策</span>
+              <a class="owl-tag" href="../works-net-list-1zk9kk1q/?f_ind=retail"><span class="op-diff">買取・小売</span></a><a class="owl-tag" href="../works-net-list-1zk9kk1q/?f_area=hyogo">兵庫県</a><a class="owl-tag owl-tag--svc" href="../works-net-list-1zk9kk1q/?f_svc=seo">SEO対策</a><a class="owl-tag owl-tag--svc" href="../works-net-list-1zk9kk1q/?f_svc=ads">Web広告運用代行</a><a class="owl-tag owl-tag--svc" href="../works-net-list-1zk9kk1q/?f_svc=meo">MEO対策（Googleマップ対策）</a><a class="owl-tag owl-tag--svc" href="../works-net-list-1zk9kk1q/?f_svc=uiux">UI/UX改善コンサルティング</a><a class="owl-tag owl-tag--svc" href="../works-net-list-1zk9kk1q/?f_svc=sns">SNSコンサルティング</a><a class="owl-tag owl-tag--svc" href="../works-net-list-1zk9kk1q/?f_svc=build">サイト制作・リニューアル</a>
             </div>
             <a class="owl-card__textlink" href="12.html">
               <span class="owl-card__title">兵庫県芦屋市 骨董品買取｜SEO・Web広告でアクセス2.25倍</span>
@@ -574,12 +568,12 @@ del.op-diff{text-decoration:line-through}
             </a>
             </div>
           </div>
-          <div class="owl-card" data-ind="rental" data-area="aichi" data-svc="seo" data-res="access">
+          <div class="owl-card" data-ind="rental" data-area="aichi" data-svc="seo build" data-res="access">
             <a class="owl-card__thumblink" href="13.html" tabindex="-1" aria-hidden="true">
               <span class="owl-card__thumb"><img src="https://opus-plan.net/wp-content/uploads/2022/11/%E5%AE%9F%E7%B8%BE%E4%B8%80%E8%A6%A7%EF%BC%BFasonova.webp" alt="" loading="lazy"></span>
             </a>
             <div class="owl-card__body">            <div class="owl-card__tags">
-              <span class="owl-tag"><span class="op-diff">卸売・レンタル</span></span><span class="owl-tag">愛知県</span><span class="owl-tag owl-tag--svc">SEO対策</span>
+              <a class="owl-tag" href="../works-net-list-1zk9kk1q/?f_ind=rental"><span class="op-diff">レンタル・卸売</span></a><a class="owl-tag" href="../works-net-list-1zk9kk1q/?f_area=aichi">愛知県</a><a class="owl-tag owl-tag--svc" href="../works-net-list-1zk9kk1q/?f_svc=seo">SEO対策</a><a class="owl-tag owl-tag--svc" href="../works-net-list-1zk9kk1q/?f_svc=build">サイト制作・リニューアル</a>
             </div>
             <a class="owl-card__textlink" href="13.html">
               <span class="owl-card__title">愛知県 足場レンタル・販売｜サイトリニューアル・SEO対策</span>
@@ -591,12 +585,12 @@ del.op-diff{text-decoration:line-through}
             </a>
             </div>
           </div>
-          <div class="owl-card" data-ind="estate" data-area="osaka" data-svc="seo" data-res="rank">
+          <div class="owl-card" data-ind="housing" data-area="osaka" data-svc="seo build" data-res="rank">
             <a class="owl-card__thumblink" href="14.html" tabindex="-1" aria-hidden="true">
               <span class="owl-card__thumb"><img src="https://opus-plan.net/wp-content/uploads/2022/12/%EF%BD%8D%EF%BD%96-1024x575.jpg" alt="" loading="lazy"></span>
             </a>
             <div class="owl-card__body">            <div class="owl-card__tags">
-              <span class="owl-tag"><span class="op-diff">不動産</span></span><span class="owl-tag">大阪府</span><span class="owl-tag owl-tag--svc">SEO対策</span>
+              <a class="owl-tag" href="../works-net-list-1zk9kk1q/?f_ind=housing"><span class="op-diff">住まい・不動産</span></a><a class="owl-tag" href="../works-net-list-1zk9kk1q/?f_area=osaka">大阪府</a><a class="owl-tag owl-tag--svc" href="../works-net-list-1zk9kk1q/?f_svc=seo">SEO対策</a><a class="owl-tag owl-tag--svc" href="../works-net-list-1zk9kk1q/?f_svc=build">サイト制作・リニューアル</a>
             </div>
             <a class="owl-card__textlink" href="14.html">
               <span class="owl-card__title">大阪府 近隣対策コンサル｜サイトリニューアル・SEO対策</span>
@@ -608,12 +602,12 @@ del.op-diff{text-decoration:line-through}
             </a>
             </div>
           </div>
-          <div class="owl-card" data-ind="const" data-area="tochigi" data-svc="uiux" data-res="">
+          <div class="owl-card" data-ind="housing" data-area="tochigi" data-svc="uiux" data-res="">
             <a class="owl-card__thumblink" href="15.html" tabindex="-1" aria-hidden="true">
               <span class="owl-card__thumb"><img src="https://opus-plan.net/wp-content/uploads/2022/12/www.konohanahome.com_-2-1024x575.jpg" alt="" loading="lazy"></span>
             </a>
             <div class="owl-card__body">            <div class="owl-card__tags">
-              <span class="owl-tag"><span class="op-diff">建設・リフォーム</span></span><span class="owl-tag">栃木県</span><span class="owl-tag owl-tag--svc">UI/UX改善コンサルティング</span>
+              <a class="owl-tag" href="../works-net-list-1zk9kk1q/?f_ind=housing"><span class="op-diff">住まい・不動産</span></a><a class="owl-tag" href="../works-net-list-1zk9kk1q/?f_area=tochigi">栃木県</a><a class="owl-tag owl-tag--svc" href="../works-net-list-1zk9kk1q/?f_svc=uiux">UI/UX改善コンサルティング</a>
             </div>
             <a class="owl-card__textlink" href="15.html">
               <span class="owl-card__title">栃木県 注文住宅｜サイト保守管理・TOPデザイン改善</span>
@@ -621,24 +615,24 @@ del.op-diff{text-decoration:line-through}
             </a>
             </div>
           </div>
-          <div class="owl-card" data-ind="school" data-area="osaka" data-svc="seo" data-res="">
+          <div class="owl-card" data-ind="life" data-area="osaka" data-svc="seo build" data-res="">
             <a class="owl-card__thumblink" href="17.html" tabindex="-1" aria-hidden="true">
               <span class="owl-card__thumb"><img src="https://opus-plan.net/wp-content/uploads/2022/11/%E5%AE%9F%E7%B8%BE%E4%B8%80%E8%A6%A7%EF%BC%BF%E3%81%BE%E3%81%AA%E3%81%B8%E3%82%99%E3%82%8B.webp" alt="" loading="lazy"></span>
             </a>
             <div class="owl-card__body">            <div class="owl-card__tags">
-              <span class="owl-tag"><span class="op-diff">教育・スクール</span></span><span class="owl-tag">大阪府</span><span class="owl-tag owl-tag--svc">SEO対策</span>
+              <a class="owl-tag" href="../works-net-list-1zk9kk1q/?f_ind=life"><span class="op-diff">暮らし・教育</span></a><a class="owl-tag" href="../works-net-list-1zk9kk1q/?f_area=osaka">大阪府</a><a class="owl-tag owl-tag--svc" href="../works-net-list-1zk9kk1q/?f_svc=seo">SEO対策</a><a class="owl-tag owl-tag--svc" href="../works-net-list-1zk9kk1q/?f_svc=build">サイト制作・リニューアル</a>
             </div>
             <a class="owl-card__textlink" href="17.html">
               <span class="owl-card__title">大阪府堺市 個別指導塾｜ホームページ制作・SEO対策</span>
             </a>
             </div>
           </div>
-          <div class="owl-card" data-ind="estate" data-area="kyoto" data-svc="seo" data-res="access">
+          <div class="owl-card" data-ind="housing" data-area="kyoto" data-svc="seo uiux" data-res="access">
             <a class="owl-card__thumblink" href="18.html" tabindex="-1" aria-hidden="true">
               <span class="owl-card__thumb"><img src="https://opus-plan.net/wp-content/uploads/2022/11/%E5%AE%9F%E7%B8%BE%E4%B8%80%E8%A6%A7%EF%BC%BF%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88.webp" alt="" loading="lazy"></span>
             </a>
             <div class="owl-card__body">            <div class="owl-card__tags">
-              <span class="owl-tag"><span class="op-diff">不動産</span></span><span class="owl-tag">京都府</span><span class="owl-tag owl-tag--svc">SEO対策</span>
+              <a class="owl-tag" href="../works-net-list-1zk9kk1q/?f_ind=housing"><span class="op-diff">住まい・不動産</span></a><a class="owl-tag" href="../works-net-list-1zk9kk1q/?f_area=kyoto">京都府</a><a class="owl-tag owl-tag--svc" href="../works-net-list-1zk9kk1q/?f_svc=seo">SEO対策</a><a class="owl-tag owl-tag--svc" href="../works-net-list-1zk9kk1q/?f_svc=uiux">UI/UX改善コンサルティング</a>
             </div>
             <a class="owl-card__textlink" href="18.html">
               <span class="owl-card__title">京都府京都市 不動産・賃貸｜SEO対策・システム改善・デザイン改修</span>
@@ -651,7 +645,7 @@ del.op-diff{text-decoration:line-through}
               <span class="owl-card__thumb"><img src="../works-net-list-1zk9kk1q/img/works-noimage-A.webp" alt="" loading="lazy"></span>
             </a>
             <div class="owl-card__body">            <div class="owl-card__tags">
-              <span class="owl-tag"><span class="op-diff">卸売・レンタル</span></span><span class="owl-tag">大阪府</span><span class="owl-tag owl-tag--svc">SEO対策</span>
+              <a class="owl-tag" href="../works-net-list-1zk9kk1q/?f_ind=rental"><span class="op-diff">レンタル・卸売</span></a><a class="owl-tag" href="../works-net-list-1zk9kk1q/?f_area=osaka">大阪府</a><a class="owl-tag owl-tag--svc" href="../works-net-list-1zk9kk1q/?f_svc=seo">SEO対策</a>
             </div>
             <a class="owl-card__textlink" href="01.html">
               <span class="owl-card__title">大阪府 物流機器販売・レンタル企業｜BtoB集客支援</span>
@@ -668,7 +662,7 @@ del.op-diff{text-decoration:line-through}
               <span class="owl-card__thumb"><img src="../works-net-list-1zk9kk1q/img/works-noimage-A.webp" alt="" loading="lazy"></span>
             </a>
             <div class="owl-card__body">            <div class="owl-card__tags">
-              <span class="owl-tag"><span class="op-diff">卸売・レンタル</span></span><span class="owl-tag">大阪府</span><span class="owl-tag owl-tag--svc">SEO対策</span>
+              <a class="owl-tag" href="../works-net-list-1zk9kk1q/?f_ind=rental"><span class="op-diff">レンタル・卸売</span></a><a class="owl-tag" href="../works-net-list-1zk9kk1q/?f_area=osaka">大阪府</a><a class="owl-tag owl-tag--svc" href="../works-net-list-1zk9kk1q/?f_svc=seo">SEO対策</a>
             </div>
             <a class="owl-card__textlink" href="02.html">
               <span class="owl-card__title">計測器レンタル業者｜BtoB向けSEO対策・集客支援</span>
@@ -680,12 +674,12 @@ del.op-diff{text-decoration:line-through}
             </a>
             </div>
           </div>
-          <div class="owl-card" aria-hidden="true" data-ind="reuse" data-area="hyogo" data-svc="seo" data-res="access">
+          <div class="owl-card" aria-hidden="true" data-ind="retail" data-area="hyogo" data-svc="seo ads meo uiux sns build" data-res="access">
             <a class="owl-card__thumblink" href="12.html" tabindex="-1" aria-hidden="true">
               <span class="owl-card__thumb"><img src="https://opus-plan.net/wp-content/uploads/2026/10/%E5%8F%A4%E7%BE%8E%E8%A1%93-%E5%AF%BF%E6%B0%B8%E5%A0%82%E3%81%AE%E5%85%AC%E5%BC%8F%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8-2-1024x576.png" alt="" loading="lazy"></span>
             </a>
             <div class="owl-card__body">            <div class="owl-card__tags">
-              <span class="owl-tag"><span class="op-diff">買取・リユース</span></span><span class="owl-tag">兵庫県</span><span class="owl-tag owl-tag--svc">SEO対策</span>
+              <a class="owl-tag" href="../works-net-list-1zk9kk1q/?f_ind=retail"><span class="op-diff">買取・小売</span></a><a class="owl-tag" href="../works-net-list-1zk9kk1q/?f_area=hyogo">兵庫県</a><a class="owl-tag owl-tag--svc" href="../works-net-list-1zk9kk1q/?f_svc=seo">SEO対策</a><a class="owl-tag owl-tag--svc" href="../works-net-list-1zk9kk1q/?f_svc=ads">Web広告運用代行</a><a class="owl-tag owl-tag--svc" href="../works-net-list-1zk9kk1q/?f_svc=meo">MEO対策（Googleマップ対策）</a><a class="owl-tag owl-tag--svc" href="../works-net-list-1zk9kk1q/?f_svc=uiux">UI/UX改善コンサルティング</a><a class="owl-tag owl-tag--svc" href="../works-net-list-1zk9kk1q/?f_svc=sns">SNSコンサルティング</a><a class="owl-tag owl-tag--svc" href="../works-net-list-1zk9kk1q/?f_svc=build">サイト制作・リニューアル</a>
             </div>
             <a class="owl-card__textlink" href="12.html">
               <span class="owl-card__title">兵庫県芦屋市 骨董品買取｜SEO・Web広告でアクセス2.25倍</span>
@@ -697,12 +691,12 @@ del.op-diff{text-decoration:line-through}
             </a>
             </div>
           </div>
-          <div class="owl-card" aria-hidden="true" data-ind="rental" data-area="aichi" data-svc="seo" data-res="access">
+          <div class="owl-card" aria-hidden="true" data-ind="rental" data-area="aichi" data-svc="seo build" data-res="access">
             <a class="owl-card__thumblink" href="13.html" tabindex="-1" aria-hidden="true">
               <span class="owl-card__thumb"><img src="https://opus-plan.net/wp-content/uploads/2022/11/%E5%AE%9F%E7%B8%BE%E4%B8%80%E8%A6%A7%EF%BC%BFasonova.webp" alt="" loading="lazy"></span>
             </a>
             <div class="owl-card__body">            <div class="owl-card__tags">
-              <span class="owl-tag"><span class="op-diff">卸売・レンタル</span></span><span class="owl-tag">愛知県</span><span class="owl-tag owl-tag--svc">SEO対策</span>
+              <a class="owl-tag" href="../works-net-list-1zk9kk1q/?f_ind=rental"><span class="op-diff">レンタル・卸売</span></a><a class="owl-tag" href="../works-net-list-1zk9kk1q/?f_area=aichi">愛知県</a><a class="owl-tag owl-tag--svc" href="../works-net-list-1zk9kk1q/?f_svc=seo">SEO対策</a><a class="owl-tag owl-tag--svc" href="../works-net-list-1zk9kk1q/?f_svc=build">サイト制作・リニューアル</a>
             </div>
             <a class="owl-card__textlink" href="13.html">
               <span class="owl-card__title">愛知県 足場レンタル・販売｜サイトリニューアル・SEO対策</span>
@@ -714,12 +708,12 @@ del.op-diff{text-decoration:line-through}
             </a>
             </div>
           </div>
-          <div class="owl-card" aria-hidden="true" data-ind="estate" data-area="osaka" data-svc="seo" data-res="rank">
+          <div class="owl-card" aria-hidden="true" data-ind="housing" data-area="osaka" data-svc="seo build" data-res="rank">
             <a class="owl-card__thumblink" href="14.html" tabindex="-1" aria-hidden="true">
               <span class="owl-card__thumb"><img src="https://opus-plan.net/wp-content/uploads/2022/12/%EF%BD%8D%EF%BD%96-1024x575.jpg" alt="" loading="lazy"></span>
             </a>
             <div class="owl-card__body">            <div class="owl-card__tags">
-              <span class="owl-tag"><span class="op-diff">不動産</span></span><span class="owl-tag">大阪府</span><span class="owl-tag owl-tag--svc">SEO対策</span>
+              <a class="owl-tag" href="../works-net-list-1zk9kk1q/?f_ind=housing"><span class="op-diff">住まい・不動産</span></a><a class="owl-tag" href="../works-net-list-1zk9kk1q/?f_area=osaka">大阪府</a><a class="owl-tag owl-tag--svc" href="../works-net-list-1zk9kk1q/?f_svc=seo">SEO対策</a><a class="owl-tag owl-tag--svc" href="../works-net-list-1zk9kk1q/?f_svc=build">サイト制作・リニューアル</a>
             </div>
             <a class="owl-card__textlink" href="14.html">
               <span class="owl-card__title">大阪府 近隣対策コンサル｜サイトリニューアル・SEO対策</span>
@@ -731,12 +725,12 @@ del.op-diff{text-decoration:line-through}
             </a>
             </div>
           </div>
-          <div class="owl-card" aria-hidden="true" data-ind="const" data-area="tochigi" data-svc="uiux" data-res="">
+          <div class="owl-card" aria-hidden="true" data-ind="housing" data-area="tochigi" data-svc="uiux" data-res="">
             <a class="owl-card__thumblink" href="15.html" tabindex="-1" aria-hidden="true">
               <span class="owl-card__thumb"><img src="https://opus-plan.net/wp-content/uploads/2022/12/www.konohanahome.com_-2-1024x575.jpg" alt="" loading="lazy"></span>
             </a>
             <div class="owl-card__body">            <div class="owl-card__tags">
-              <span class="owl-tag"><span class="op-diff">建設・リフォーム</span></span><span class="owl-tag">栃木県</span><span class="owl-tag owl-tag--svc">UI/UX改善コンサルティング</span>
+              <a class="owl-tag" href="../works-net-list-1zk9kk1q/?f_ind=housing"><span class="op-diff">住まい・不動産</span></a><a class="owl-tag" href="../works-net-list-1zk9kk1q/?f_area=tochigi">栃木県</a><a class="owl-tag owl-tag--svc" href="../works-net-list-1zk9kk1q/?f_svc=uiux">UI/UX改善コンサルティング</a>
             </div>
             <a class="owl-card__textlink" href="15.html">
               <span class="owl-card__title">栃木県 注文住宅｜サイト保守管理・TOPデザイン改善</span>
@@ -744,24 +738,24 @@ del.op-diff{text-decoration:line-through}
             </a>
             </div>
           </div>
-          <div class="owl-card" aria-hidden="true" data-ind="school" data-area="osaka" data-svc="seo" data-res="">
+          <div class="owl-card" aria-hidden="true" data-ind="life" data-area="osaka" data-svc="seo build" data-res="">
             <a class="owl-card__thumblink" href="17.html" tabindex="-1" aria-hidden="true">
               <span class="owl-card__thumb"><img src="https://opus-plan.net/wp-content/uploads/2022/11/%E5%AE%9F%E7%B8%BE%E4%B8%80%E8%A6%A7%EF%BC%BF%E3%81%BE%E3%81%AA%E3%81%B8%E3%82%99%E3%82%8B.webp" alt="" loading="lazy"></span>
             </a>
             <div class="owl-card__body">            <div class="owl-card__tags">
-              <span class="owl-tag"><span class="op-diff">教育・スクール</span></span><span class="owl-tag">大阪府</span><span class="owl-tag owl-tag--svc">SEO対策</span>
+              <a class="owl-tag" href="../works-net-list-1zk9kk1q/?f_ind=life"><span class="op-diff">暮らし・教育</span></a><a class="owl-tag" href="../works-net-list-1zk9kk1q/?f_area=osaka">大阪府</a><a class="owl-tag owl-tag--svc" href="../works-net-list-1zk9kk1q/?f_svc=seo">SEO対策</a><a class="owl-tag owl-tag--svc" href="../works-net-list-1zk9kk1q/?f_svc=build">サイト制作・リニューアル</a>
             </div>
             <a class="owl-card__textlink" href="17.html">
               <span class="owl-card__title">大阪府堺市 個別指導塾｜ホームページ制作・SEO対策</span>
             </a>
             </div>
           </div>
-          <div class="owl-card" aria-hidden="true" data-ind="estate" data-area="kyoto" data-svc="seo" data-res="access">
+          <div class="owl-card" aria-hidden="true" data-ind="housing" data-area="kyoto" data-svc="seo uiux" data-res="access">
             <a class="owl-card__thumblink" href="18.html" tabindex="-1" aria-hidden="true">
               <span class="owl-card__thumb"><img src="https://opus-plan.net/wp-content/uploads/2022/11/%E5%AE%9F%E7%B8%BE%E4%B8%80%E8%A6%A7%EF%BC%BF%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88.webp" alt="" loading="lazy"></span>
             </a>
             <div class="owl-card__body">            <div class="owl-card__tags">
-              <span class="owl-tag"><span class="op-diff">不動産</span></span><span class="owl-tag">京都府</span><span class="owl-tag owl-tag--svc">SEO対策</span>
+              <a class="owl-tag" href="../works-net-list-1zk9kk1q/?f_ind=housing"><span class="op-diff">住まい・不動産</span></a><a class="owl-tag" href="../works-net-list-1zk9kk1q/?f_area=kyoto">京都府</a><a class="owl-tag owl-tag--svc" href="../works-net-list-1zk9kk1q/?f_svc=seo">SEO対策</a><a class="owl-tag owl-tag--svc" href="../works-net-list-1zk9kk1q/?f_svc=uiux">UI/UX改善コンサルティング</a>
             </div>
             <a class="owl-card__textlink" href="18.html">
               <span class="owl-card__title">京都府京都市 不動産・賃貸｜SEO対策・システム改善・デザイン改修</span>
@@ -774,7 +768,7 @@ del.op-diff{text-decoration:line-through}
               <span class="owl-card__thumb"><img src="../works-net-list-1zk9kk1q/img/works-noimage-A.webp" alt="" loading="lazy"></span>
             </a>
             <div class="owl-card__body">            <div class="owl-card__tags">
-              <span class="owl-tag"><span class="op-diff">卸売・レンタル</span></span><span class="owl-tag">大阪府</span><span class="owl-tag owl-tag--svc">SEO対策</span>
+              <a class="owl-tag" href="../works-net-list-1zk9kk1q/?f_ind=rental"><span class="op-diff">レンタル・卸売</span></a><a class="owl-tag" href="../works-net-list-1zk9kk1q/?f_area=osaka">大阪府</a><a class="owl-tag owl-tag--svc" href="../works-net-list-1zk9kk1q/?f_svc=seo">SEO対策</a>
             </div>
             <a class="owl-card__textlink" href="01.html">
               <span class="owl-card__title">大阪府 物流機器販売・レンタル企業｜BtoB集客支援</span>
@@ -791,7 +785,7 @@ del.op-diff{text-decoration:line-through}
               <span class="owl-card__thumb"><img src="../works-net-list-1zk9kk1q/img/works-noimage-A.webp" alt="" loading="lazy"></span>
             </a>
             <div class="owl-card__body">            <div class="owl-card__tags">
-              <span class="owl-tag"><span class="op-diff">卸売・レンタル</span></span><span class="owl-tag">大阪府</span><span class="owl-tag owl-tag--svc">SEO対策</span>
+              <a class="owl-tag" href="../works-net-list-1zk9kk1q/?f_ind=rental"><span class="op-diff">レンタル・卸売</span></a><a class="owl-tag" href="../works-net-list-1zk9kk1q/?f_area=osaka">大阪府</a><a class="owl-tag owl-tag--svc" href="../works-net-list-1zk9kk1q/?f_svc=seo">SEO対策</a>
             </div>
             <a class="owl-card__textlink" href="02.html">
               <span class="owl-card__title">計測器レンタル業者｜BtoB向けSEO対策・集客支援</span>

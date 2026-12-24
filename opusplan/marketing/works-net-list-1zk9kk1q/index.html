@@ -97,16 +97,9 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
    対象：実績一覧（works アーカイブ）＋ 実績詳細（works 本文）
    作成：2026-10-22 ／ 高寺
    ------------------------------------------------------------
-   【テンプレートへの追加のお願い】
-   ① 実績詳細：本文（the_content）が出力されていないため追加してください。
-      p-work__content-area（実績エリア）の直後に置きます。
-
-        <?php if ( get_the_content() ) : ?>
-          <div class="p-work__detail"><?php the_content(); ?></div>
-        <?php endif; ?>
-
-   ② 実績一覧：絞り込みUIとカードのマークアップは
-      「実績一覧_マークアップ.html」をご参照ください。
+   【使い方】
+   テンプレートの直し方・読み込み方は、手順書
+   （00_はじめにお読みください.html）の STEP 1〜5 をご覧ください。
 
    ・クラス名はすべて ow-（詳細）／ owl-（一覧）で始めています。
      既存のクラスとは重複しないため、他ページへの影響はありません。
@@ -361,6 +354,7 @@ html,body{overflow-x:clip}
 /* 確認用（赤字） */
 .op-diff{color:#D0021B!important}
 del.op-diff{text-decoration:line-through}
+.owl-chip.is-on .op-diff{color:#fff!important}
 .op-diff-legend{border:1px dashed #D0021B;background:#FFF5F5;padding:10px 14px;margin:0 0 24px;font-size:14px;line-height:1.7;color:#333}
 </style>
 <meta name="robots" content="noindex,nofollow">
@@ -482,16 +476,11 @@ del.op-diff{text-decoration:line-through}
         <select class="owl-sp__select" id="owl-filter">
           <option value="all">すべての実績</option>
         <optgroup label="業種から探す">
-          <option value="ind:const">建設・リフォーム</option>
-          <option value="ind:estate">不動産</option>
-          <option value="ind:ec">小売・EC</option>
-          <option value="ind:rental">卸売・レンタル</option>
-          <option value="ind:car">自動車</option>
-          <option value="ind:reuse">買取・リユース</option>
-          <option value="ind:it">IT・通信</option>
-          <option value="ind:maker">製造・メーカー</option>
-          <option value="ind:school">教育・スクール</option>
-          <option value="ind:life">生活サービス</option>
+          <option value="ind:housing">住まい・不動産</option>
+          <option value="ind:retail">買取・小売</option>
+          <option value="ind:life">暮らし・教育</option>
+          <option value="ind:rental">レンタル・卸売</option>
+          <option value="ind:it">IT・製造</option>
         </optgroup>
         <optgroup label="エリアから探す">
           <option value="area:osaka">大阪府</option>
@@ -503,7 +492,10 @@ del.op-diff{text-decoration:line-through}
         </optgroup>
         <optgroup label="サービスから探す">
           <option value="svc:seo">SEO対策</option>
+          <option value="svc:ads">Web広告運用代行</option>
+          <option value="svc:meo">MEO対策（Googleマップ対策）</option>
           <option value="svc:uiux">UI/UX改善コンサルティング</option>
+          <option value="svc:sns">SNSコンサルティング</option>
           <option value="svc:build">サイト制作・リニューアル</option>
         </optgroup>
         <optgroup label="成果から探す">
@@ -521,13 +513,13 @@ del.op-diff{text-decoration:line-through}
             <button class="owl-tab" role="tab" aria-selected="false" data-p="p4">成果から探す</button>
           </div>
           <div class="owl-panel is-on" id="p1"><div class="owl-chips">
-            <span class="owl-chip is-on" role="button" tabindex="0" data-ax="ind" data-v="all">すべて</span><span class="owl-chip" role="button" tabindex="0" data-ax="ind" data-v="const"><span class="op-diff">建設・リフォーム</span></span><span class="owl-chip" role="button" tabindex="0" data-ax="ind" data-v="estate"><span class="op-diff">不動産</span></span><span class="owl-chip" role="button" tabindex="0" data-ax="ind" data-v="ec"><span class="op-diff">小売・EC</span></span><span class="owl-chip" role="button" tabindex="0" data-ax="ind" data-v="rental"><span class="op-diff">卸売・レンタル</span></span><span class="owl-chip" role="button" tabindex="0" data-ax="ind" data-v="car"><span class="op-diff">自動車</span></span><span class="owl-chip" role="button" tabindex="0" data-ax="ind" data-v="reuse"><span class="op-diff">買取・リユース</span></span><span class="owl-chip" role="button" tabindex="0" data-ax="ind" data-v="it"><span class="op-diff">IT・通信</span></span><span class="owl-chip" role="button" tabindex="0" data-ax="ind" data-v="maker"><span class="op-diff">製造・メーカー</span></span><span class="owl-chip" role="button" tabindex="0" data-ax="ind" data-v="school"><span class="op-diff">教育・スクール</span></span><span class="owl-chip" role="button" tabindex="0" data-ax="ind" data-v="life"><span class="op-diff">生活サービス</span></span>
+            <span class="owl-chip is-on" role="button" tabindex="0" data-ax="ind" data-v="all">すべて</span><span class="owl-chip" role="button" tabindex="0" data-ax="ind" data-v="housing"><span class="op-diff">住まい・不動産</span></span><span class="owl-chip" role="button" tabindex="0" data-ax="ind" data-v="retail"><span class="op-diff">買取・小売</span></span><span class="owl-chip" role="button" tabindex="0" data-ax="ind" data-v="life"><span class="op-diff">暮らし・教育</span></span><span class="owl-chip" role="button" tabindex="0" data-ax="ind" data-v="rental"><span class="op-diff">レンタル・卸売</span></span><span class="owl-chip" role="button" tabindex="0" data-ax="ind" data-v="it"><span class="op-diff">IT・製造</span></span>
           </div><div class="owl-count"><b>21</b>件</div></div>
           <div class="owl-panel" id="p2"><div class="owl-chips">
             <span class="owl-chip is-on" role="button" tabindex="0" data-ax="area" data-v="all">すべて</span><span class="owl-chip" role="button" tabindex="0" data-ax="area" data-v="osaka">大阪府</span><span class="owl-chip" role="button" tabindex="0" data-ax="area" data-v="kyoto">京都府</span><span class="owl-chip" role="button" tabindex="0" data-ax="area" data-v="hyogo">兵庫県</span><span class="owl-chip" role="button" tabindex="0" data-ax="area" data-v="aichi">愛知県</span><span class="owl-chip" role="button" tabindex="0" data-ax="area" data-v="tochigi">栃木県</span><span class="owl-chip" role="button" tabindex="0" data-ax="area" data-v="tokyo">東京都</span>
           </div><div class="owl-count"><b>21</b>件</div></div>
           <div class="owl-panel" id="p3"><div class="owl-chips">
-            <span class="owl-chip is-on" role="button" tabindex="0" data-ax="svc" data-v="all">すべて</span><span class="owl-chip" role="button" tabindex="0" data-ax="svc" data-v="seo">SEO対策</span><span class="owl-chip" role="button" tabindex="0" data-ax="svc" data-v="uiux">UI/UX改善コンサルティング</span><span class="owl-chip" role="button" tabindex="0" data-ax="svc" data-v="build">サイト制作・リニューアル</span>
+            <span class="owl-chip is-on" role="button" tabindex="0" data-ax="svc" data-v="all">すべて</span><span class="owl-chip" role="button" tabindex="0" data-ax="svc" data-v="seo">SEO対策</span><span class="owl-chip" role="button" tabindex="0" data-ax="svc" data-v="ads">Web広告運用代行</span><span class="owl-chip" role="button" tabindex="0" data-ax="svc" data-v="meo">MEO対策（Googleマップ対策）</span><span class="owl-chip" role="button" tabindex="0" data-ax="svc" data-v="uiux">UI/UX改善コンサルティング</span><span class="owl-chip" role="button" tabindex="0" data-ax="svc" data-v="sns">SNSコンサルティング</span><span class="owl-chip" role="button" tabindex="0" data-ax="svc" data-v="build">サイト制作・リニューアル</span>
           </div><div class="owl-count"><b>21</b>件</div></div>
           <div class="owl-panel" id="p4"><div class="owl-chips">
             <span class="owl-chip is-on" role="button" tabindex="0" data-ax="res" data-v="all">すべて</span><span class="owl-chip" role="button" tabindex="0" data-ax="res" data-v="inquiry">問い合わせが増えた</span><span class="owl-chip" role="button" tabindex="0" data-ax="res" data-v="rank">検索順位が上がった</span><span class="owl-chip" role="button" tabindex="0" data-ax="res" data-v="access">アクセスが増えた</span>
@@ -537,12 +529,12 @@ del.op-diff{text-decoration:line-through}
 
       <div class="owl-inner">
         <div class="owl-cards">
-          <div class="owl-card" data-ind="reuse" data-area="hyogo" data-svc="seo" data-res="access">
+          <div class="owl-card" data-ind="retail" data-area="hyogo" data-svc="seo ads meo uiux sns build" data-res="access">
             <a class="owl-card__thumblink" href="../works-net-detail-1zk9kk1q/12.html" tabindex="-1" aria-hidden="true">
               <span class="owl-card__thumb"><img src="https://opus-plan.net/wp-content/uploads/2026/10/%E5%8F%A4%E7%BE%8E%E8%A1%93-%E5%AF%BF%E6%B0%B8%E5%A0%82%E3%81%AE%E5%85%AC%E5%BC%8F%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8-2-1024x576.png" alt="" loading="lazy"></span>
             </a>
             <div class="owl-card__body">            <div class="owl-card__tags">
-              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="reuse"><span class="op-diff">買取・リユース</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="hyogo">兵庫県</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="seo">SEO対策</span>
+              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="retail"><span class="op-diff">買取・小売</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="hyogo">兵庫県</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="seo">SEO対策</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="ads">Web広告運用代行</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="meo">MEO対策（Googleマップ対策）</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="uiux">UI/UX改善コンサルティング</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="sns">SNSコンサルティング</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="build">サイト制作・リニューアル</span>
             </div>
             <a class="owl-card__textlink" href="../works-net-detail-1zk9kk1q/12.html">
               <span class="owl-card__title">兵庫県芦屋市 骨董品買取｜SEO・Web広告でアクセス2.25倍</span>
@@ -554,12 +546,12 @@ del.op-diff{text-decoration:line-through}
             </a>
             </div>
           </div>
-          <div class="owl-card" data-ind="rental" data-area="aichi" data-svc="seo" data-res="access">
+          <div class="owl-card" data-ind="rental" data-area="aichi" data-svc="seo build" data-res="access">
             <a class="owl-card__thumblink" href="../works-net-detail-1zk9kk1q/13.html" tabindex="-1" aria-hidden="true">
               <span class="owl-card__thumb"><img src="https://opus-plan.net/wp-content/uploads/2022/11/%E5%AE%9F%E7%B8%BE%E4%B8%80%E8%A6%A7%EF%BC%BFasonova.webp" alt="" loading="lazy"></span>
             </a>
             <div class="owl-card__body">            <div class="owl-card__tags">
-              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="rental"><span class="op-diff">卸売・レンタル</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="aichi">愛知県</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="seo">SEO対策</span>
+              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="rental"><span class="op-diff">レンタル・卸売</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="aichi">愛知県</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="seo">SEO対策</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="build">サイト制作・リニューアル</span>
             </div>
             <a class="owl-card__textlink" href="../works-net-detail-1zk9kk1q/13.html">
               <span class="owl-card__title">愛知県 足場レンタル・販売｜サイトリニューアル・SEO対策</span>
@@ -571,12 +563,12 @@ del.op-diff{text-decoration:line-through}
             </a>
             </div>
           </div>
-          <div class="owl-card" data-ind="estate" data-area="osaka" data-svc="seo" data-res="rank">
+          <div class="owl-card" data-ind="housing" data-area="osaka" data-svc="seo build" data-res="rank">
             <a class="owl-card__thumblink" href="../works-net-detail-1zk9kk1q/14.html" tabindex="-1" aria-hidden="true">
               <span class="owl-card__thumb"><img src="https://opus-plan.net/wp-content/uploads/2022/12/%EF%BD%8D%EF%BD%96-1024x575.jpg" alt="" loading="lazy"></span>
             </a>
             <div class="owl-card__body">            <div class="owl-card__tags">
-              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="estate"><span class="op-diff">不動産</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="osaka">大阪府</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="seo">SEO対策</span>
+              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="housing"><span class="op-diff">住まい・不動産</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="osaka">大阪府</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="seo">SEO対策</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="build">サイト制作・リニューアル</span>
             </div>
             <a class="owl-card__textlink" href="../works-net-detail-1zk9kk1q/14.html">
               <span class="owl-card__title">大阪府 近隣対策コンサル｜サイトリニューアル・SEO対策</span>
@@ -588,12 +580,12 @@ del.op-diff{text-decoration:line-through}
             </a>
             </div>
           </div>
-          <div class="owl-card" data-ind="const" data-area="tochigi" data-svc="uiux" data-res="">
+          <div class="owl-card" data-ind="housing" data-area="tochigi" data-svc="uiux" data-res="">
             <a class="owl-card__thumblink" href="../works-net-detail-1zk9kk1q/15.html" tabindex="-1" aria-hidden="true">
               <span class="owl-card__thumb"><img src="https://opus-plan.net/wp-content/uploads/2022/12/www.konohanahome.com_-2-1024x575.jpg" alt="" loading="lazy"></span>
             </a>
             <div class="owl-card__body">            <div class="owl-card__tags">
-              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="const"><span class="op-diff">建設・リフォーム</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="tochigi">栃木県</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="uiux">UI/UX改善コンサルティング</span>
+              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="housing"><span class="op-diff">住まい・不動産</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="tochigi">栃木県</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="uiux">UI/UX改善コンサルティング</span>
             </div>
             <a class="owl-card__textlink" href="../works-net-detail-1zk9kk1q/15.html">
               <span class="owl-card__title">栃木県 注文住宅｜サイト保守管理・TOPデザイン改善</span>
@@ -601,36 +593,36 @@ del.op-diff{text-decoration:line-through}
             </a>
             </div>
           </div>
-          <div class="owl-card" data-ind="maker" data-area="kyoto" data-svc="build" data-res="">
+          <div class="owl-card" data-ind="it" data-area="kyoto" data-svc="build" data-res="">
             <a class="owl-card__thumblink" href="../works-net-detail-1zk9kk1q/16.html" tabindex="-1" aria-hidden="true">
               <span class="owl-card__thumb"><img src="https://opus-plan.net/wp-content/uploads/2022/12/shashohands-1024x576.jpg" alt="" loading="lazy"></span>
             </a>
             <div class="owl-card__body">            <div class="owl-card__tags">
-              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="maker"><span class="op-diff">製造・メーカー</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="kyoto">京都府</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="build">サイト制作・リニューアル</span>
+              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="it"><span class="op-diff">IT・製造</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="kyoto">京都府</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="build">サイト制作・リニューアル</span>
             </div>
             <a class="owl-card__textlink" href="../works-net-detail-1zk9kk1q/16.html">
               <span class="owl-card__title">京都府 社章・バッジ製作｜サービスサイト制作</span>
             </a>
             </div>
           </div>
-          <div class="owl-card" data-ind="school" data-area="osaka" data-svc="seo" data-res="">
+          <div class="owl-card" data-ind="life" data-area="osaka" data-svc="seo build" data-res="">
             <a class="owl-card__thumblink" href="../works-net-detail-1zk9kk1q/17.html" tabindex="-1" aria-hidden="true">
               <span class="owl-card__thumb"><img src="https://opus-plan.net/wp-content/uploads/2022/11/%E5%AE%9F%E7%B8%BE%E4%B8%80%E8%A6%A7%EF%BC%BF%E3%81%BE%E3%81%AA%E3%81%B8%E3%82%99%E3%82%8B.webp" alt="" loading="lazy"></span>
             </a>
             <div class="owl-card__body">            <div class="owl-card__tags">
-              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="school"><span class="op-diff">教育・スクール</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="osaka">大阪府</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="seo">SEO対策</span>
+              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="life"><span class="op-diff">暮らし・教育</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="osaka">大阪府</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="seo">SEO対策</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="build">サイト制作・リニューアル</span>
             </div>
             <a class="owl-card__textlink" href="../works-net-detail-1zk9kk1q/17.html">
               <span class="owl-card__title">大阪府堺市 個別指導塾｜ホームページ制作・SEO対策</span>
             </a>
             </div>
           </div>
-          <div class="owl-card" data-ind="estate" data-area="kyoto" data-svc="seo" data-res="access">
+          <div class="owl-card" data-ind="housing" data-area="kyoto" data-svc="seo uiux" data-res="access">
             <a class="owl-card__thumblink" href="../works-net-detail-1zk9kk1q/18.html" tabindex="-1" aria-hidden="true">
               <span class="owl-card__thumb"><img src="https://opus-plan.net/wp-content/uploads/2022/11/%E5%AE%9F%E7%B8%BE%E4%B8%80%E8%A6%A7%EF%BC%BF%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88.webp" alt="" loading="lazy"></span>
             </a>
             <div class="owl-card__body">            <div class="owl-card__tags">
-              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="estate"><span class="op-diff">不動産</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="kyoto">京都府</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="seo">SEO対策</span>
+              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="housing"><span class="op-diff">住まい・不動産</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="kyoto">京都府</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="seo">SEO対策</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="uiux">UI/UX改善コンサルティング</span>
             </div>
             <a class="owl-card__textlink" href="../works-net-detail-1zk9kk1q/18.html">
               <span class="owl-card__title">京都府京都市 不動産・賃貸｜SEO対策・システム改善・デザイン改修</span>
@@ -643,7 +635,7 @@ del.op-diff{text-decoration:line-through}
               <span class="owl-card__thumb"><img src="img/works-noimage-A.webp" alt="" loading="lazy"></span>
             </a>
             <div class="owl-card__body">            <div class="owl-card__tags">
-              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="rental"><span class="op-diff">卸売・レンタル</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="osaka">大阪府</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="seo">SEO対策</span>
+              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="rental"><span class="op-diff">レンタル・卸売</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="osaka">大阪府</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="seo">SEO対策</span>
             </div>
             <a class="owl-card__textlink" href="../works-net-detail-1zk9kk1q/01.html">
               <span class="owl-card__title">大阪府 物流機器販売・レンタル企業｜BtoB集客支援</span>
@@ -660,7 +652,7 @@ del.op-diff{text-decoration:line-through}
               <span class="owl-card__thumb"><img src="img/works-noimage-A.webp" alt="" loading="lazy"></span>
             </a>
             <div class="owl-card__body">            <div class="owl-card__tags">
-              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="rental"><span class="op-diff">卸売・レンタル</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="osaka">大阪府</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="seo">SEO対策</span>
+              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="rental"><span class="op-diff">レンタル・卸売</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="osaka">大阪府</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="seo">SEO対策</span>
             </div>
             <a class="owl-card__textlink" href="../works-net-detail-1zk9kk1q/02.html">
               <span class="owl-card__title">計測器レンタル業者｜BtoB向けSEO対策・集客支援</span>
@@ -672,12 +664,12 @@ del.op-diff{text-decoration:line-through}
             </a>
             </div>
           </div>
-          <div class="owl-card" data-ind="car" data-area="kyoto" data-svc="seo" data-res="inquiry">
+          <div class="owl-card" data-ind="life" data-area="kyoto" data-svc="seo ads meo" data-res="inquiry">
             <a class="owl-card__thumblink" href="../works-net-detail-1zk9kk1q/03.html" tabindex="-1" aria-hidden="true">
               <span class="owl-card__thumb"><img src="img/works-noimage-A.webp" alt="" loading="lazy"></span>
             </a>
             <div class="owl-card__body">            <div class="owl-card__tags">
-              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="car"><span class="op-diff">自動車</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="kyoto">京都府</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="seo">SEO対策</span>
+              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="life"><span class="op-diff">暮らし・教育</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="kyoto">京都府</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="seo">SEO対策</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="ads">Web広告運用代行</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="meo">MEO対策（Googleマップ対策）</span>
             </div>
             <a class="owl-card__textlink" href="../works-net-detail-1zk9kk1q/03.html">
               <span class="owl-card__title">自動車板金塗装業者｜地域SEO対策・集客支援</span>
@@ -689,12 +681,12 @@ del.op-diff{text-decoration:line-through}
             </a>
             </div>
           </div>
-          <div class="owl-card" data-ind="const" data-area="osaka" data-svc="seo" data-res="access">
+          <div class="owl-card" data-ind="housing" data-area="osaka" data-svc="seo" data-res="access">
             <a class="owl-card__thumblink" href="../works-net-detail-1zk9kk1q/04.html" tabindex="-1" aria-hidden="true">
               <span class="owl-card__thumb"><img src="img/works-noimage-A.webp" alt="" loading="lazy"></span>
             </a>
             <div class="owl-card__body">            <div class="owl-card__tags">
-              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="const"><span class="op-diff">建設・リフォーム</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="osaka">大阪府</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="seo">SEO対策</span>
+              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="housing"><span class="op-diff">住まい・不動産</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="osaka">大阪府</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="seo">SEO対策</span>
             </div>
             <a class="owl-card__textlink" href="../works-net-detail-1zk9kk1q/04.html">
               <span class="owl-card__title">アンテナ工事専門業者｜地域SEO対策・集客支援</span>
@@ -706,12 +698,12 @@ del.op-diff{text-decoration:line-through}
             </a>
             </div>
           </div>
-          <div class="owl-card" data-ind="car" data-area="kyoto" data-svc="seo" data-res="access">
+          <div class="owl-card" data-ind="life" data-area="kyoto" data-svc="seo ads meo" data-res="access">
             <a class="owl-card__thumblink" href="../works-net-detail-1zk9kk1q/05.html" tabindex="-1" aria-hidden="true">
               <span class="owl-card__thumb"><img src="img/works-noimage-A.webp" alt="" loading="lazy"></span>
             </a>
             <div class="owl-card__body">            <div class="owl-card__tags">
-              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="car"><span class="op-diff">自動車</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="kyoto">京都府</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="seo">SEO対策</span>
+              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="life"><span class="op-diff">暮らし・教育</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="kyoto">京都府</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="seo">SEO対策</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="ads">Web広告運用代行</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="meo">MEO対策（Googleマップ対策）</span>
             </div>
             <a class="owl-card__textlink" href="../works-net-detail-1zk9kk1q/05.html">
               <span class="owl-card__title">京都市・滋賀県 出張引取納車・デリバリー車検業者｜地域SEO対策</span>
@@ -723,12 +715,12 @@ del.op-diff{text-decoration:line-through}
             </a>
             </div>
           </div>
-          <div class="owl-card" data-ind="ec" data-area="kyoto" data-svc="seo" data-res="inquiry">
+          <div class="owl-card" data-ind="retail" data-area="kyoto" data-svc="seo uiux" data-res="inquiry">
             <a class="owl-card__thumblink" href="../works-net-detail-1zk9kk1q/06.html" tabindex="-1" aria-hidden="true">
               <span class="owl-card__thumb"><img src="img/works-noimage-A.webp" alt="" loading="lazy"></span>
             </a>
             <div class="owl-card__body">            <div class="owl-card__tags">
-              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="ec"><span class="op-diff">小売・EC</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="kyoto">京都府</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="seo">SEO対策</span>
+              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="retail"><span class="op-diff">買取・小売</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="kyoto">京都府</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="seo">SEO対策</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="uiux">UI/UX改善コンサルティング</span>
             </div>
             <a class="owl-card__textlink" href="../works-net-detail-1zk9kk1q/06.html">
               <span class="owl-card__title">京都府 和装製品EC・着物レンタル事業者｜EC・集客支援</span>
@@ -740,12 +732,12 @@ del.op-diff{text-decoration:line-through}
             </a>
             </div>
           </div>
-          <div class="owl-card" data-ind="estate" data-area="osaka" data-svc="seo" data-res="access">
+          <div class="owl-card" data-ind="housing" data-area="osaka" data-svc="seo" data-res="access">
             <a class="owl-card__thumblink" href="../works-net-detail-1zk9kk1q/07.html" tabindex="-1" aria-hidden="true">
               <span class="owl-card__thumb"><img src="img/works-noimage-A.webp" alt="" loading="lazy"></span>
             </a>
             <div class="owl-card__body">            <div class="owl-card__tags">
-              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="estate"><span class="op-diff">不動産</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="osaka">大阪府</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="seo">SEO対策</span>
+              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="housing"><span class="op-diff">住まい・不動産</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="osaka">大阪府</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="seo">SEO対策</span>
             </div>
             <a class="owl-card__textlink" href="../works-net-detail-1zk9kk1q/07.html">
               <span class="owl-card__title">大阪府 不動産・注文住宅会社｜地域集客支援</span>
@@ -757,12 +749,12 @@ del.op-diff{text-decoration:line-through}
             </a>
             </div>
           </div>
-          <div class="owl-card" data-ind="reuse" data-area="kyoto" data-svc="seo" data-res="access">
+          <div class="owl-card" data-ind="retail" data-area="kyoto" data-svc="seo" data-res="access">
             <a class="owl-card__thumblink" href="../works-net-detail-1zk9kk1q/08.html" tabindex="-1" aria-hidden="true">
               <span class="owl-card__thumb"><img src="img/works-noimage-A.webp" alt="" loading="lazy"></span>
             </a>
             <div class="owl-card__body">            <div class="owl-card__tags">
-              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="reuse"><span class="op-diff">買取・リユース</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="kyoto">京都府</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="seo">SEO対策</span>
+              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="retail"><span class="op-diff">買取・小売</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="kyoto">京都府</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="seo">SEO対策</span>
             </div>
             <a class="owl-card__textlink" href="../works-net-detail-1zk9kk1q/08.html">
               <span class="owl-card__title">京都府 中古農機具買取専門店｜エリア集客・SEO対策</span>
@@ -779,7 +771,7 @@ del.op-diff{text-decoration:line-through}
               <span class="owl-card__thumb"><img src="img/works-noimage-A.webp" alt="" loading="lazy"></span>
             </a>
             <div class="owl-card__body">            <div class="owl-card__tags">
-              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="it"><span class="op-diff">IT・通信</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="osaka">大阪府</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="seo">SEO対策</span>
+              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="it"><span class="op-diff">IT・製造</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="osaka">大阪府</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="seo">SEO対策</span>
             </div>
             <a class="owl-card__textlink" href="../works-net-detail-1zk9kk1q/09.html">
               <span class="owl-card__title">全国 集合住宅向け高速インターネット・IoT設備企業｜BtoB集客支援</span>
@@ -791,12 +783,12 @@ del.op-diff{text-decoration:line-through}
             </a>
             </div>
           </div>
-          <div class="owl-card" data-ind="ec" data-area="aichi" data-svc="seo" data-res="access">
+          <div class="owl-card" data-ind="retail" data-area="aichi" data-svc="seo uiux" data-res="access">
             <a class="owl-card__thumblink" href="../works-net-detail-1zk9kk1q/10.html" tabindex="-1" aria-hidden="true">
               <span class="owl-card__thumb"><img src="img/works-noimage-A.webp" alt="" loading="lazy"></span>
             </a>
             <div class="owl-card__body">            <div class="owl-card__tags">
-              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="ec"><span class="op-diff">小売・EC</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="aichi">愛知県</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="seo">SEO対策</span>
+              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="retail"><span class="op-diff">買取・小売</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="aichi">愛知県</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="seo">SEO対策</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="uiux">UI/UX改善コンサルティング</span>
             </div>
             <a class="owl-card__textlink" href="../works-net-detail-1zk9kk1q/10.html">
               <span class="owl-card__title">愛知県 ノベルティ・ギフト販売業者｜法人向け集客支援</span>
@@ -808,12 +800,12 @@ del.op-diff{text-decoration:line-through}
             </a>
             </div>
           </div>
-          <div class="owl-card" data-ind="life" data-area="osaka" data-svc="seo" data-res="access">
+          <div class="owl-card" data-ind="life" data-area="osaka" data-svc="seo uiux" data-res="access">
             <a class="owl-card__thumblink" href="../works-net-detail-1zk9kk1q/19.html" tabindex="-1" aria-hidden="true">
               <span class="owl-card__thumb"><img src="img/works-noimage-A.webp" alt="" loading="lazy"></span>
             </a>
             <div class="owl-card__body">            <div class="owl-card__tags">
-              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="life"><span class="op-diff">生活サービス</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="osaka">大阪府</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="seo">SEO対策</span>
+              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="life"><span class="op-diff">暮らし・教育</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="osaka">大阪府</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="seo">SEO対策</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="uiux">UI/UX改善コンサルティング</span>
             </div>
             <a class="owl-card__textlink" href="../works-net-detail-1zk9kk1q/19.html">
               <span class="owl-card__title">大阪府 害虫駆除会社｜SEO支援で自然検索流入18.2倍</span>
@@ -825,12 +817,12 @@ del.op-diff{text-decoration:line-through}
             </a>
             </div>
           </div>
-          <div class="owl-card" data-ind="const" data-area="osaka" data-svc="seo" data-res="access">
+          <div class="owl-card" data-ind="housing" data-area="osaka" data-svc="seo meo uiux" data-res="access">
             <a class="owl-card__thumblink" href="../works-net-detail-1zk9kk1q/20.html" tabindex="-1" aria-hidden="true">
               <span class="owl-card__thumb"><img src="img/works-noimage-A.webp" alt="" loading="lazy"></span>
             </a>
             <div class="owl-card__body">            <div class="owl-card__tags">
-              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="const"><span class="op-diff">建設・リフォーム</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="osaka">大阪府</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="seo">SEO対策</span>
+              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="housing"><span class="op-diff">住まい・不動産</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="osaka">大阪府</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="seo">SEO対策</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="meo">MEO対策（Googleマップ対策）</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="uiux">UI/UX改善コンサルティング</span>
             </div>
             <a class="owl-card__textlink" href="../works-net-detail-1zk9kk1q/20.html">
               <span class="owl-card__title">大阪府 住宅リフォーム会社｜SEO支援で自然検索流入5.5倍</span>
@@ -842,15 +834,15 @@ del.op-diff{text-decoration:line-through}
             </a>
             </div>
           </div>
-          <div class="owl-card" data-ind="it" data-area="tokyo" data-svc="seo" data-res="access">
+          <div class="owl-card" data-ind="it" data-area="tokyo" data-svc="seo ads" data-res="access">
             <a class="owl-card__thumblink" href="../works-net-detail-1zk9kk1q/21.html" tabindex="-1" aria-hidden="true">
               <span class="owl-card__thumb"><img src="img/works-noimage-A.webp" alt="" loading="lazy"></span>
             </a>
             <div class="owl-card__body">            <div class="owl-card__tags">
-              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="it"><span class="op-diff">IT・通信</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="tokyo">東京都</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="seo">SEO対策</span>
+              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="it"><span class="op-diff">IT・製造</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="tokyo">東京都</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="seo">SEO対策</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="ads">Web広告運用代行</span>
             </div>
             <a class="owl-card__textlink" href="../works-net-detail-1zk9kk1q/21.html">
-              <span class="owl-card__title">ITアウトソーシング会社｜自然検索の月間セッション数が約500から13,000へ</span>
+              <span class="owl-card__title">ITアウトソーシング会社｜自然検索の月間セッション数が約500から15,000へ</span>
               <span class="owl-card__meta">支援期間 18ヵ月</span>
               <span class="owl-badge">
               <span class="owl-badge__l">RESULT</span>
@@ -859,12 +851,12 @@ del.op-diff{text-decoration:line-through}
             </a>
             </div>
           </div>
-          <div class="owl-card" data-ind="ec" data-area="osaka" data-svc="seo" data-res="access">
+          <div class="owl-card" data-ind="retail" data-area="osaka" data-svc="seo uiux" data-res="access">
             <a class="owl-card__thumblink" href="../works-net-detail-1zk9kk1q/11.html" tabindex="-1" aria-hidden="true">
               <span class="owl-card__thumb"><img src="img/works-noimage-A.webp" alt="" loading="lazy"></span>
             </a>
             <div class="owl-card__body">            <div class="owl-card__tags">
-              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="ec"><span class="op-diff">小売・EC</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="osaka">大阪府</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="seo">SEO対策</span>
+              <span class="owl-tag" role="button" tabindex="0" data-ax="ind" data-v="retail"><span class="op-diff">買取・小売</span></span><span class="owl-tag" role="button" tabindex="0" data-ax="area" data-v="osaka">大阪府</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="seo">SEO対策</span><span class="owl-tag owl-tag--svc" role="button" tabindex="0" data-ax="svc" data-v="uiux">UI/UX改善コンサルティング</span>
             </div>
             <a class="owl-card__textlink" href="../works-net-detail-1zk9kk1q/11.html">
               <span class="owl-card__title">大阪府 トロフィー・記念品販売業者｜ECサイト集客・SEO対策</span>
@@ -1011,11 +1003,12 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
     var filtered = !!active.ax;
     var n = 0;
     cards.forEach(function(c){
-      var ok = !filtered || c.dataset[active.ax] === active.v;
+      // サービスは1件に複数付くので、空白で区切って1つずつ比べる（一部だけ同じ文字の別の値は拾わない）
+      var ok = !filtered || (c.dataset[active.ax] || '').split(/\s+/).indexOf(active.v) !== -1;
       c.classList.toggle('is-hide', !ok);
       if(ok) n++;
     });
-    [].forEach.call(document.querySelectorAll('.owl-count b'), function(b){ b.textContent = filtered ? n : 21; });
+    [].forEach.call(document.querySelectorAll('.owl-count b'), function(b){ b.textContent = filtered ? n : cards.length; });
     var pg = document.querySelector('.l-works .pagination') || document.querySelector('.pagination');
     if(pg) pg.style.display = filtered ? 'none' : '';
   }
@@ -1056,6 +1049,52 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
       select(t.dataset.ax, t.dataset.v);
     });
   });
+  // 詳細ページのタグから来たとき（/works/?f_area=osaka など）、開いた時点で絞り込んでおく。
+  // 名前に f_ を付けるのは、?area= だと WordPress がエリア紹介ページ（投稿タイプ area）を開いてしまうため。
+  // 値は今あるチップと同じものだけ使い、無い値・違う値なら全件のまま
+  function fromUrl(){
+    var q = new URLSearchParams(location.search);
+    for(var i = 0; i < AXES.length; i++){
+      var ax = AXES[i], v = q.get('f_' + ax);
+      if(!v || v === 'all') continue;
+      var hit = chips.filter(function(c){ return c.dataset.ax === ax && c.dataset.v === v; })[0];
+      if(hit){ showPanel(AX2PANEL[ax]); select(ax, hit.dataset.v); toFilters(); return; }
+    }
+  }
+  // タグから来たときだけ、絞り込み欄が見える位置まで下げる（固定ヘッダーの下に出す）
+  function toFilters(){
+    var box = document.querySelector('.owl-filters');
+    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    // 「戻る」と再読み込みでは動かさない（ブラウザが前の位置に戻すため）
+    if(!box || (nav && nav.type !== 'navigate')) return;
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var EV = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+    var done = false, ro = null;
+    function finish(){
+      done = true;
+      EV.forEach(function(n){ window.removeEventListener(n, byHand); });
+      if(ro) ro.disconnect();
+    }
+    // 手で動かしたら、動いている途中でもその場で止めて、あとは触らない
+    function byHand(){
+      finish();
+      window.scrollTo({top: window.pageYOffset, behavior: 'instant'});
+    }
+    function go(){
+      if(done) return;
+      var h = document.querySelector('.l-header');
+      var hb = h && getComputedStyle(h).position === 'fixed' ? h.getBoundingClientRect().bottom : 0;
+      var y = Math.max(0, box.getBoundingClientRect().top + window.pageYOffset - hb - 16);
+      if(Math.abs(y - window.pageYOffset) > 1) window.scrollTo({top: y, behavior: calm ? 'instant' : 'smooth'});
+    }
+    EV.forEach(function(n){ window.addEventListener(n, byHand, {passive: true}); });
+    // 画像などの読み込みで高さが変わったら合わせ直し、読み込みが終わって1秒たったら終わる
+    if('ResizeObserver' in window){ ro = new ResizeObserver(go); ro.observe(document.body); }
+    function last(){ go(); setTimeout(function(){ go(); finish(); }, 1000); }
+    if(document.readyState === 'complete') last(); else window.addEventListener('load', last);
+    go();
+  }
+  fromUrl();
 })();
 </script>
 </body>
