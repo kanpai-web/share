@@ -144,7 +144,7 @@ footer.ft{text-align:center;color:var(--grey);font-size:12px;padding:30px 0 0}
 <li><b>始める前に必ず控えを取る。</b>変える前のテーマのファイルと、更新7件のいまの入力内容（タイトル・本文・入力欄）。データベースのバックアップも取れれば、あわせてお願いします</li>
 <li>STEP 1（opus-works.css の読み込み以外）と STEP 2 を反映し、新規14件を<b>下書き</b>で入力する</li>
 <li>8章の「公開する前に確認すること」を、下書きのプレビューで確かめる</li>
-<li>アクセスの少ない時間に、CSS・STEP 4・STEP 5 の反映、更新7件の入力、新規14件の公開を<b>続けて</b>行う。更新7件は、入力するとすぐ公開中のページが変わります</li>
+<li>CSS・STEP 4・STEP 5 の反映、更新7件の入力、新規14件の公開を<b>続けて</b>行う。更新7件は、入力するとすぐ公開中のページが変わります</li>
 <li>終わったらすぐ、8章の「公開した直後に確認すること」を確かめる。おかしければ、1で控えたものに戻す</li></ol><p>4 を行う日時は、先に高寺へお知らせください。公開した直後に、こちらでも見比べます。</p></div></section>
 <section class="sec" id="s3"><div class="sec__head"><span class="sec__no">3</span><h2>STEP 1　詳細ページの土台</h2></div><p class="lead">コーダーさんの作業です。テンプレートのファイル名は外から確かめられないため、WordPressの決まりに沿った名前（詳細は single-works.php、一覧は archive-works.php）で書いています。実際の名前に読み替えてください。</p><h3>① CSSと画像を置く</h3><div class="tw"><table><thead><tr><th>もとのファイル</th><th>置く場所（テーマ opusplan_theme の中）</th></tr></thead><tbody><tr><td>Drive フォルダの <span class="mono">css/opus-works.css</span></td><td><span class="mono">src/css/opus-works.css</span></td></tr><tr><td>Drive フォルダの <span class="mono">画像/works-noimage-A.webp</span></td><td><span class="mono">src/img/common/works-noimage.webp</span>（名前を変えて置く）</td></tr></tbody></table></div><div class="codehead"><span>functions.php（CSSの読み込み）</span><button class="btn btn--s" data-copy="c1">コピー</button></div><pre class="code" id="c1">// functions.php
 // 実績ページ（一覧・詳細）でだけ、テーマの CSS より後に読み込む
